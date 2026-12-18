@@ -549,19 +549,21 @@
 #portfolio-nav .card-nav__menu{padding:0 8px}
 #portfolio-nav .card-nav__menu:focus-visible{outline:2px solid var(--paper)}
 @media print{#portfolio-nav{display:none}}
+.scroll-stack{padding-top:12px}
+.scroll-stack-card:has(>.brand){position:relative;padding-top:58px}
+.scroll-stack-card>.brand{position:absolute;top:0;inset-inline:0;height:52px;color:var(--forest);font-size:1.13rem;letter-spacing:-.04em;width:fit-content;margin-left:max(48px,calc((100% - 1160px)/2))}
+.scroll-stack-card>.hero{padding-top:clamp(1.25rem,2.5vw,2.5rem)}
+@media(max-width:960px){.scroll-stack-card>.brand{margin-left:28px}}
+@media(max-width:600px){.scroll-stack-card>.brand{margin-left:18px;font-size:1rem}}
 </style>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="shell header-inner">
-      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">ih.</span> IzPortfolio</a>
-      <div id="portfolio-nav"><details><summary>Menu</summary><nav aria-label="Main navigation"><a href="#top">Home</a><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav></details></div>
-    </div>
-  </header>
+  <div id="portfolio-nav"><details><summary>Menu</summary><nav aria-label="Main navigation"><a href="#top">Home</a><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav></details></div>
 
   <main id="main" class="scroll-stack">
     <span class="stack-anchor"  aria-hidden="true"></span><div class="scroll-stack__slot"><div class="scroll-stack-card">
+    <a class="brand shell" href="#top">IzPortfolio</a>
     <section class="hero shell" aria-labelledby="intro">
       <div class="hero-copy">
         <p class="eyebrow"><span class="dash" aria-hidden="true"></span> Information Systems Management student</p>
