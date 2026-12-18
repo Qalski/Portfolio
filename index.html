@@ -111,6 +111,31 @@
 .project-copy .text-link:hover,.project-copy .text-link:focus-visible {background:#f7d68e;color:#18261f;text-decoration:none}
 .project-copy .project-links {gap:.55rem}
 @media(max-width:760px){.enhanced .work-bubbles {grid-template-columns:1fr}.work-bubbles p{padding:.9rem 1rem}}
+
+.projects[hidden],.ag-panel .project-copy[hidden]{display:none}
+.ag-panel .project-copy {scrollbar-width:thin}
+@media(prefers-reduced-motion:no-preference){.ag-panel--active .project-copy{animation:showCopy .45s ease both}@keyframes showCopy{0%,35%{opacity:0}100%{opacity:1}}} #gallery .accordion-gallery {height:575px}
+#gallery .ag-panel {display:flex;flex-direction:column;background:#fdfbf5;border:1px solid var(--line);cursor:auto}
+.ag-toggle {position:relative;display:block;overflow:hidden;flex:1;min-height:0;padding:0;width:100%;background:#283e34;color:white;border:none;font:inherit;cursor:pointer}
+.ag-toggle:focus-visible {outline:4px solid #edb64a;outline-offset:-5px;z-index:2}
+.ag-panel__frame {border-radius:0}
+.ag-panel:not(.ag-panel--active) .ag-panel__frame:after {background:linear-gradient(transparent,#0a1714cc 74%)}
+.ag-panel--active .ag-title {display:none}
+.ag-panel--active .ag-panel__frame:after {background:none}
+.ag-panel--active .ag-panel__media {height:100%;width:100%}
+.ag-panel--active .project-art {width:150%;height:150%;transform:scale(.667);transform-origin:top left}
+.ag-panel .project-copy {color:var(--ink);padding:18px;text-align:left;flex:none;max-height:78%;overflow:auto;width:100%;container-type:inline-size}
+.ag-panel .project-copy h3 {font-size:1.7rem;line-height:1.1;margin:0;letter-spacing:-.04em}
+.ag-panel .work-bubbles {grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.ag-panel .work-bubbles p {padding:12px;font-size:.88rem;line-height:1.45}
+.ag-panel .work-bubbles strong {font-size:.95rem}
+.ag-panel .eyebrow {font-size:.65rem}
+.ag-panel .text-link {font-size:.82rem;padding:.55rem .8rem}
+@container (max-width:480px){.ag-panel .work-bubbles {grid-template-columns:1fr}}
+#gallery .accordion-gallery--vertical {height:820px}
+.accordion-gallery--vertical .ag-panel .project-copy {padding:12px}
+.accordion-gallery--vertical .ag-panel:not(.ag-panel--active) .ag-panel__frame:after {background:#102118be}
+@media print {.projects[hidden]{display:grid!important}}
 </style>
 </head>
 <body id="top">
@@ -535,7 +560,7 @@ if(window.React && window.ReactDOM && window.gsap && window.ResizeObserver){
 const {useRef,useState,useCallback,useEffect,createElement:h}=React;
 const list=document.querySelector('.projects');
 const cards=Array.from(list.children);
-const items=cards.map(card=>({label:card.querySelector('h3').textContent,art:card.querySelector('.project-art').outerHTML}));
+const items=cards.map(card=>({label:card.querySelector('h3').textContent,copy:card.querySelector('.project-copy').innerHTML,art:card.querySelector('.project-art').outerHTML}));
 const AccordionGallery = ({
   items,
   defaultIndex = 2,
@@ -681,28 +706,29 @@ const AccordionGallery = ({
 
 
 React.useLayoutEffect(()=>{
-  cards.forEach((card,i)=>card.hidden=i!==active);
-  list.classList.add('enhanced');
+  list.hidden=true; 
   window.ScrollTrigger?.refresh();
-},[active,vertical]);
+},[vertical]);
 return h('div',{ref:rootRef,className:'accordion-gallery'+(vertical?' accordion-gallery--vertical':''),role:'group','aria-label':'Choose a project'},
-items.map((item,i)=>h('button',{
- key:i, type:'button',ref:el=>panelRefs.current[i]=el,
+items.map((item,i)=>h('article',{
+ key:i,ref:el=>panelRefs.current[i]=el,
  className:'ag-panel'+(active===i?' ag-panel--active':''),
- 'aria-pressed':active===i,'aria-label':item.label,'aria-controls':'project-details',
- onPointerEnter:e=>{if(e.pointerType==='mouse' && !vertical && !rootRef.current.querySelector(':focus-visible')) setActive(i)},
+ onPointerEnter:e=>{if(e.pointerType==='mouse' && !vertical && !rootRef.current.querySelector(':focus-visible')) setActive(i)}
+},h('button',{
+ type:'button',className:'ag-toggle','aria-expanded':active===i,'aria-label':item.label,'aria-controls':'details-'+i,
  onFocus:()=>setActive(i),onClick:()=>setActive(i),
  onKeyDown:e=>{
  const step={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
- if(step){e.preventDefault();panelRefs.current[(i+step+count)%count].focus()}
+ if(step){e.preventDefault();panelRefs.current[(i+step+count)%count].querySelector('button').focus()}
  }
 },h('div',{className:'ag-panel__frame'},h('div',{className:'ag-panel__media',ref:el=>mediaRefs.current[i]=el,dangerouslySetInnerHTML:{__html:item.art}})),
-h('span',{className:'ag-title'},h('b',null,'0'+(i+1)),h('span',null,item.label)))));
+h('span',{className:'ag-title'},h('b',null,'0'+(i+1)),h('span',null,item.label))),
+h('div',{id:'details-'+i,className:'project-copy',hidden:i!==active,dangerouslySetInnerHTML:{__html:item.copy}}))));
 };
 const galleryRoot=ReactDOM.createRoot(document.getElementById('gallery'));
-const narrow=matchMedia('(max-width: 760px)');
+const narrow=matchMedia('(max-width: 900px)');
 function drawGallery(){
-galleryRoot.render(h(AccordionGallery,{items,defaultIndex:0,orientation:narrow.matches?'vertical':'horizontal',gap:narrow.matches?6:10,expandRatio:narrow.matches ? .54:.52,tilt:narrow.matches?0:5}));
+galleryRoot.render(h(AccordionGallery,{items,defaultIndex:0,orientation:narrow.matches?'vertical':'horizontal',gap:narrow.matches?6:10,expandRatio:narrow.matches ? .75:.64,tilt:narrow.matches?0:5}));
 }
 narrow.addEventListener('change',drawGallery);
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',drawGallery);
