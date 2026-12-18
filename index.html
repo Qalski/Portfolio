@@ -95,6 +95,22 @@
 .accordion-gallery--vertical .ag-title {bottom:14px;left:12px}
 .accordion-gallery--vertical .ag-panel:not(.ag-panel--active) .ag-panel__frame:after {background:#101511af}
 @media print {#gallery,.enhanced .project[hidden] .project-art {display:none} .projects.enhanced article[hidden]{display:block}}
+
+.projects .project {border-radius:24px}
+.enhanced .project-copy {max-width:none}
+.project-copy .eyebrow {display:inline-block;background:#f7e5b7;color:#604517;border-radius:20px;padding:.28rem .8rem;margin-bottom:.45rem;font-size:.71rem;letter-spacing:.09em}
+.work-bubbles {display:grid;gap:12px;margin:1rem 0}
+.enhanced .work-bubbles {grid-template-columns:repeat(2,minmax(0,1fr))}
+.work-bubbles p {margin:0;padding:1rem 1.25rem;border-radius:22px 22px 22px 5px;background:#e5efdf;color:#243f31;font-size:.95rem;line-height:1.55}
+.work-bubbles p+p {border-radius:22px 22px 5px 22px;background:#fbe5d8;color:#523222}
+.work-bubbles strong {display:flex;align-items:center;gap:.5rem;margin-bottom:.35rem;font-size:1rem}
+.work-bubbles strong span {font-size:1.2rem;line-height:1;color:#39704d}
+.work-bubbles p+p strong span {color:#a24e2a}
+.project-copy .text-link {padding:.62rem 1rem;background:#254839;color:white;border-radius:32px;min-height:44px;align-items:center}
+.project-copy .text-link + .text-link {background:transparent;color:#254839;border:1px solid #82988a}
+.project-copy .text-link:hover,.project-copy .text-link:focus-visible {background:#f7d68e;color:#18261f;text-decoration:none}
+.project-copy .project-links {gap:.55rem}
+@media(max-width:760px){.enhanced .work-bubbles {grid-template-columns:1fr}.work-bubbles p{padding:.9rem 1rem}}
 </style>
 </head>
 <body id="top">
@@ -146,8 +162,10 @@
           <div class="project-copy">
             <p class="eyebrow">Degree · Individual web project</p>
             <h3>Debuk Shop</h3>
-            <p>An online bookstore prototype where users can filter the catalogue and add books to a cart. It also includes an admin dashboard.</p>
-            <p><strong>My contribution</strong><br>I built the entire website in Visual Studio Code using HTML, CSS and JavaScript. I used browser storage to keep demo data across page reloads.</p>
+            <div class="work-bubbles">
+              <p><strong><span aria-hidden="true">✦</span> The idea</strong>Browse books, filter the catalogue and fill a cart in this bookstore prototype. There’s an admin dashboard, too.</p>
+              <p><strong><span aria-hidden="true">✎</span> My role</strong>I built the entire site in VS Code with HTML, CSS and JavaScript. Browser storage keeps demo data available after a refresh.</p>
+            </div>
             <div class="project-links">
               <a class="text-link" href="https://qalski.github.io/IZHAMHAIQAL_IDV_566/index.html">Live demo <span aria-hidden="true">↗</span></a>
               <a class="text-link" href="https://github.com/Qalski/IZHAMHAIQAL_IDV_566">GitHub source <span aria-hidden="true">↗</span></a>
@@ -165,8 +183,10 @@
           <div class="project-copy">
             <p class="eyebrow">Degree · Group systems project</p>
             <h3>Foodle (Unfinished)</h3>
-            <p>An ongoing IMS552 group project for café operations, covering QR table ordering, kitchen tickets, billing, stock and sales reporting.</p>
-            <p><strong>My contribution</strong><br>I investigate bugs and glitches and write reports so the team can track issues and work on fixes.</p>
+            <div class="work-bubbles">
+              <p><strong><span aria-hidden="true">✦</span> The idea</strong>Our ongoing IMS552 assignment connects QR table orders with kitchen tickets, billing, stock and sales reports.</p>
+              <p><strong><span aria-hidden="true">✎</span> My role</strong>I investigate bugs and write reports so my teammates can track each issue and plan a fix.</p>
+            </div>
             <a class="text-link" href="https://foodlesystem-unfinished.onrender.com/">Open Foodle demo <span aria-hidden="true">&#8599;</span></a>
             <ul class="tag-list" aria-label="Foodle technologies"><li>React</li><li>Node.js</li><li>PostgreSQL</li></ul>
           </div>
@@ -178,8 +198,10 @@
           <div class="project-copy">
             <p class="eyebrow">Diploma · Group web project</p>
             <h3>Science Clinic+</h3>
-            <p>A group website that helps visitors find online science classes, one-to-one coaching and SPM exam preparation workshops.</p>
-            <p><strong>My contribution</strong><br>I built the main homepage and navigation bar, giving visitors a starting point and a way to move between pages.</p>
+            <div class="work-bubbles">
+              <p><strong><span aria-hidden="true">✦</span> The idea</strong>Students can explore online science classes, one-to-one coaching and SPM workshops.</p>
+              <p><strong><span aria-hidden="true">✎</span> My role</strong>I built the homepage and navigation bar to help students find the right class or workshop.</p>
+            </div>
             <div class="project-links">
               <a class="text-link" href="https://qalski.github.io/PROJECTGROUPDIPLOMA/home">Visit Science Clinic+ <span aria-hidden="true">↗</span></a>
               <a class="text-link" href="https://github.com/Qalski/PROJECTGROUPDIPLOMA">GitHub source <span aria-hidden="true">↗</span></a>
@@ -196,7 +218,10 @@
           <div class="project-copy">
             <p class="eyebrow">Diploma · First web design project</p>
             <h3>IMD318 Personal Website</h3>
-            <p>My first website, built during my diploma. It brings together my biodata, photo galleries, personal journey and favourite music.</p>
+            <div class="work-bubbles">
+              <p><strong><span aria-hidden="true">✦</span> The idea</strong>My first website tells my story through photos, personal milestones and favourite songs.</p>
+              <p><strong><span aria-hidden="true">✎</span> My role</strong>I built the site during my diploma and brought my profile, galleries and music together in one place.</p>
+            </div>
             <div class="project-links">
               <a class="text-link" href="https://qalski.github.io/IMD318/index.html">Visit IMD318 website <span aria-hidden="true">↗</span></a>
               <a class="text-link" href="https://github.com/Qalski/IMD318">GitHub source <span aria-hidden="true">↗</span></a>
@@ -210,7 +235,10 @@
           <div class="project-copy">
             <p class="eyebrow">Degree · Wix website design</p>
             <h3>Assassin’s Creed Enthusiast</h3>
-            <p>A Wix fan site with game reviews and historical timelines, organized around settings such as the Crusades, the Renaissance and antiquity.</p>
+            <div class="work-bubbles">
+              <p><strong><span aria-hidden="true">✦</span> The idea</strong>Explore Assassin’s Creed through game reviews and timelines spanning antiquity, the Crusades and the Renaissance.</p>
+              <p><strong><span aria-hidden="true">✎</span> My role</strong>I used Wix to organise the reviews and timelines by historical setting.</p>
+            </div>
             <a class="text-link" href="https://izhamhaiqal12.wixsite.com/acblog">Visit ACblog <span aria-hidden="true">↗</span></a>
           </div>
         </article>
