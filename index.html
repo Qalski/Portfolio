@@ -114,7 +114,7 @@
 
 .projects[hidden],.ag-panel .project-copy[hidden]{display:none}
 .ag-panel .project-copy {scrollbar-width:thin}
-@media(prefers-reduced-motion:no-preference){.ag-panel--active .project-copy{animation:showCopy .45s ease both}@keyframes showCopy{0%,35%{opacity:0}100%{opacity:1}}} #gallery .accordion-gallery {height:575px}
+@media(prefers-reduced-motion:no-preference){.ag-panel--active .project-copy{animation:showCopy .45s ease both}@keyframes showCopy{0%,35%{opacity:0}100%{opacity:1}}} #gallery .accordion-gallery {height:535px}
 #gallery .ag-panel {display:flex;flex-direction:column;background:#fdfbf5;border:1px solid var(--line);cursor:auto}
 .ag-toggle {position:relative;display:block;overflow:hidden;flex:1;min-height:0;padding:0;width:100%;background:#283e34;color:white;border:none;font:inherit;cursor:pointer}
 .ag-toggle:focus-visible {outline:4px solid #edb64a;outline-offset:-5px;z-index:2}
@@ -132,7 +132,7 @@
 .ag-panel .eyebrow {font-size:.65rem}
 .ag-panel .text-link {font-size:.82rem;padding:.55rem .8rem}
 @container (max-width:480px){.ag-panel .work-bubbles {grid-template-columns:1fr}}
-#gallery .accordion-gallery--vertical {height:820px}
+#gallery .accordion-gallery--vertical {height:785px}
 .accordion-gallery--vertical .ag-panel .project-copy {padding:12px}
 .accordion-gallery--vertical .ag-panel:not(.ag-panel--active) .ag-panel__frame:after {background:#102118be}
 @media print {.projects[hidden]{display:grid!important}}
@@ -140,15 +140,17 @@
 /* ScrollStack — window scrolling with natural-height sections */
 .stack-anchor {display:block;height:0;scroll-margin-top:var(--pin)}
 @media screen and (prefers-reduced-motion:no-preference) {
-  .scroll-stack {padding:0 clamp(5px,1vw,16px);background:#e4e6dd}
+  .scroll-stack {padding:0 clamp(8px,3vw,60px);background:#e4e6dd}
   .scroll-stack__slot {position:sticky;top:var(--stop,var(--pin));padding-bottom:0}
   .scroll-stack__slot:not(:last-child) {margin-bottom:clamp(24px,5vh,64px)}
-  .scroll-stack-card {position:relative;transform-origin:50% 0;isolation:isolate;border-radius:clamp(18px,2.4vw,36px);background:var(--paper);box-shadow:0 -3px 20px #18261f14;min-height:calc(100svh - var(--pin) - 22px);display:grid;align-content:center}
+  .scroll-stack-card {position:relative;transform-origin:50% 0;isolation:isolate;border-radius:clamp(18px,2.4vw,36px);background:var(--paper);box-shadow:0 -3px 20px #18261f14;min-height:calc(92svh - var(--pin) - 22px);display:grid;align-content:center}
   .scroll-stack-card > section {border-radius:inherit}
   .scroll-stack-card:has(.about) {background:#e8ece2}
-  .scroll-stack-card:has(.contact) {background:var(--forest);min-height:calc(100svh - var(--pin) - 80px)}
+  .scroll-stack-card:has(.contact) {background:var(--forest);min-height:calc(92svh - var(--pin) - 80px)}
   .scroll-stack-card:after {content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:#11231a;opacity:var(--shade,0);z-index:4}
-  .scroll-stack-card .work {border:0;padding-block:2rem}
+  .scroll-stack-card .work {border:0;padding-block:1.6rem}
+  .scroll-stack-card :is(.hero,.about,.experience,.contact) {padding-block:clamp(2.4rem,4.6vw,4.6rem)}
+  @media (max-width:760px) { .scroll-stack {padding-inline:8px} }
   .scroll-stack-card {grid-template-columns:minmax(0,1fr)}
 }
 </style>
