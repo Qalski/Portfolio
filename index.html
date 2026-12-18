@@ -7,6 +7,95 @@
   <meta name="theme-color" content="#f6f4ee">
   <title>IzPortfolio</title>
   <link rel="stylesheet" href="styles.css">
+<style>
+.accordion-gallery {
+  --ag-accent: #ffffff;
+  --ag-overlay: #060010;
+  --ag-text: #ffffff;
+  --ag-gap: 10px;
+  --ag-radius: 16px;
+  --ag-media-size: 320px;
+
+  display: flex;
+  flex-direction: row;
+  gap: var(--ag-gap);
+  width: 100%;
+  max-width: 100%;
+  perspective: 1400px;
+  perspective-origin: 50% 50%;
+}
+
+.accordion-gallery--vertical {
+  flex-direction: column;
+}
+
+.ag-panel {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--ag-radius);
+  cursor: pointer;
+  display: block;
+  text-decoration: none;
+  outline: none;
+  transform-style: preserve-3d;
+  transform-origin: center center;
+  background: #0a0713;
+  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.8);
+  will-change: flex-grow, transform;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ag-panel:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--ag-accent),
+    0 10px 30px -18px rgba(0, 0, 0, 0.8);
+}
+
+.ag-panel__frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.ag-panel__media {
+  --ag-gray: 1;
+  --ag-dim: 0.35;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--ag-media-size);
+  height: 100%;
+  filter: grayscale(var(--ag-gray));
+  will-change: transform, filter;
+}
+
+.accordion-gallery--vertical .ag-panel__media {
+  width: 100%;
+  height: var(--ag-media-size);
+}
+
+
+.accordion-gallery { --ag-gap:10px; --ag-accent:#405348; height:clamp(310px,33vw,400px) }
+.ag-panel { padding:0;border:0;color:white;font:inherit }
+.ag-panel:focus-visible {outline:3px solid #405348;outline-offset:3px}
+.ag-panel__media .project-art {width:100%;height:100%;aspect-ratio:auto}
+.ag-panel__frame:after {content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,#101511de),rgba(0,0,0,var(--ag-dim))}
+.ag-title {position:absolute;bottom:16px;left:16px;font-weight:600;text-align:left;white-space:nowrap;font-size:clamp(15px,1.65vw,22px)}
+.ag-title b {font:14px monospace;margin-right:12px}
+.ag-panel:not(.ag-panel--active) .ag-title span {writing-mode:vertical-rl;transform:rotate(180deg);display:block;margin-top:10px;font-size:15px}
+.projects.enhanced {display:block;margin-top:16px}
+.enhanced .project-art,.enhanced article[hidden] {display:none}
+.enhanced .project-copy {padding:clamp(16px,3vw,32px);max-width:86ch}
+.accordion-gallery--vertical {height:510px;--ag-gap:6px}
+.accordion-gallery--vertical .ag-panel .ag-title span {display:inline;writing-mode:horizontal-tb;font-size:15px}
+.accordion-gallery--vertical .ag-title {bottom:14px;left:12px}
+.accordion-gallery--vertical .ag-panel:not(.ag-panel--active) .ag-panel__frame:after {background:#101511af}
+@media print {#gallery,.enhanced .project[hidden] .project-art {display:none} .projects.enhanced article[hidden]{display:block}}
+</style>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -47,7 +136,8 @@
         <h2 id="work-title">Selected work<span>.</span></h2>
         <a class="text-link" href="https://github.com/Qalski?tab=repositories">GitHub repositories <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="projects">
+      <div id="gallery"></div>
+      <div class="projects" id="project-details">
         <article class="project">
           <div class="project-art art-book" aria-hidden="true">
             <div class="book book-back"></div><div class="book book-middle"></div>
@@ -398,7 +488,7 @@ const AnimatedContent = ({
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const root = ReactDOM.createRoot(document.getElementById('motion'));
 function renderMotion() {
-  const sections = document.querySelectorAll('.hero-copy, .hero-aside, .section-heading, .project, .about-grid > div, .experience > h2, .experience article, .contact-inner');
+  const sections = document.querySelectorAll('.hero-copy, .hero-aside, .section-heading, .about-grid > div, .experience > h2, .experience article, .contact-inner');
   root.render(motion.matches ? null : Array.from(sections, (element, key) =>
     React.createElement(AnimatedContent, {
       key, element, distance: 36, duration: 0.8, threshold: 0.1,
@@ -409,6 +499,186 @@ function renderMotion() {
 }
 motion.addEventListener('change', renderMotion);
 renderMotion();
+}
+  </script>
+  <script>
+// React Bits AccordionGallery adapted for the portfolio's HTML artwork.
+if(window.React && window.ReactDOM && window.gsap && window.ResizeObserver){
+const {useRef,useState,useCallback,useEffect,createElement:h}=React;
+const list=document.querySelector('.projects');
+const cards=Array.from(list.children);
+const items=cards.map(card=>({label:card.querySelector('h3').textContent,art:card.querySelector('.project-art').outerHTML}));
+const AccordionGallery = ({
+  items,
+  defaultIndex = 2,
+  accentColor = '#ffffff',
+  overlayColor = '#060010',
+  textColor = '#ffffff',
+  height = 460,
+  gap = 10,
+  radius = 16,
+  expandRatio = 0.52,
+  orientation = 'horizontal',
+  duration = 0.6,
+  ease = 'power3.out',
+  parallax = 0.5,
+  tilt = 8,
+  stagger = 0.06,
+  trigger = 'hover',
+  showLabels = true,
+  grayscale = true,
+  className = ''
+}) => {
+  const rootRef = useRef(null);
+  const panelRefs = useRef([]);
+  const mediaRefs = useRef([]);
+  const barRefs = useRef([]);
+  const textRefs = useRef([]);
+  const tlRef = useRef(null);
+  const firstRunRef = useRef(true);
+  const mediaSizeRef = useRef(320);
+
+  const vertical = orientation === 'vertical';
+  const count = items.length;
+  const [active, setActive] = useState(Math.min(Math.max(defaultIndex, 0), count - 1));
+
+  const prefersReduced =
+    typeof window !== 'undefined' && window.matchMedia
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : false;
+
+  const applyLayout = useCallback(
+    animate => {
+      const panels = panelRefs.current;
+      if (!panels.length) return;
+
+      const r = Math.min(Math.max(expandRatio, 0.2), 0.9);
+      const grow = count > 1 ? (r * (count - 1)) / (1 - r) : 1;
+      const mediaSize = mediaSizeRef.current;
+
+      tlRef.current?.kill();
+      const dur = animate && !prefersReduced ? duration : 0;
+      const tl = gsap.timeline();
+
+      panels.forEach((panel, i) => {
+        if (!panel) return;
+        const isActive = i === active;
+        const media = mediaRefs.current[i];
+        const bar = barRefs.current[i];
+        const text = textRefs.current[i];
+
+        const rot = isActive ? 0 : i < active ? tilt : -tilt;
+        const rotProp = vertical ? { rotateX: -rot } : { rotateY: rot };
+
+        tl.to(panel, { flexGrow: isActive ? grow : 1, ...rotProp, duration: dur, ease }, 0);
+
+        if (media) {
+          const drift = Math.max(-1.5, Math.min(1.5, active - i));
+          const shift = drift * parallax * mediaSize * 0.06;
+          const gray = grayscale ? (isActive ? 0 : 1) : 0;
+          tl.to(
+            media,
+            {
+              xPercent: -50,
+              yPercent: -50,
+              x: vertical ? 0 : isActive ? 0 : shift,
+              y: vertical ? (isActive ? 0 : shift) : 0,
+              '--ag-gray': gray,
+              '--ag-dim': isActive ? 0 : 0.35,
+              duration: dur,
+              ease
+            },
+            0
+          );
+        }
+
+        if (showLabels && bar && text) {
+          if (isActive) {
+            tl.to([bar, text], { opacity: 1, x: 0, duration: dur, ease, stagger: prefersReduced ? 0 : stagger }, 0);
+          } else {
+            tl.to([bar, text], { opacity: 0, x: -14, duration: dur * 0.6, ease }, 0);
+          }
+        }
+      });
+
+      tlRef.current = tl;
+    },
+    [
+      active,
+      count,
+      expandRatio,
+      duration,
+      ease,
+      vertical,
+      tilt,
+      parallax,
+      grayscale,
+      showLabels,
+      stagger,
+      prefersReduced
+    ]
+  );
+
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+
+    const measure = () => {
+      const rect = el.getBoundingClientRect();
+      const total = vertical ? rect.height : rect.width;
+      const usable = Math.max(total - gap * (count - 1), 120);
+      const size = Math.max(140, usable * Math.min(Math.max(expandRatio, 0.2), 0.9) * 1.22);
+      mediaSizeRef.current = size;
+      el.style.setProperty('--ag-media-size', `${size}px`);
+      applyLayout(!firstRunRef.current);
+    };
+
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [applyLayout, gap, count, expandRatio, vertical]);
+
+  useEffect(() => {
+    applyLayout(!firstRunRef.current);
+    firstRunRef.current = false;
+  }, [applyLayout]);
+
+  useEffect(
+    () => () => {
+      tlRef.current?.kill();
+    },
+    []
+  );
+
+
+React.useLayoutEffect(()=>{
+  cards.forEach((card,i)=>card.hidden=i!==active);
+  list.classList.add('enhanced');
+  window.ScrollTrigger?.refresh();
+},[active,vertical]);
+return h('div',{ref:rootRef,className:'accordion-gallery'+(vertical?' accordion-gallery--vertical':''),role:'group','aria-label':'Choose a project'},
+items.map((item,i)=>h('button',{
+ key:i, type:'button',ref:el=>panelRefs.current[i]=el,
+ className:'ag-panel'+(active===i?' ag-panel--active':''),
+ 'aria-pressed':active===i,'aria-label':item.label,'aria-controls':'project-details',
+ onPointerEnter:e=>{if(e.pointerType==='mouse' && !vertical && !rootRef.current.querySelector(':focus-visible')) setActive(i)},
+ onFocus:()=>setActive(i),onClick:()=>setActive(i),
+ onKeyDown:e=>{
+ const step={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
+ if(step){e.preventDefault();panelRefs.current[(i+step+count)%count].focus()}
+ }
+},h('div',{className:'ag-panel__frame'},h('div',{className:'ag-panel__media',ref:el=>mediaRefs.current[i]=el,dangerouslySetInnerHTML:{__html:item.art}})),
+h('span',{className:'ag-title'},h('b',null,'0'+(i+1)),h('span',null,item.label)))));
+};
+const galleryRoot=ReactDOM.createRoot(document.getElementById('gallery'));
+const narrow=matchMedia('(max-width: 760px)');
+function drawGallery(){
+galleryRoot.render(h(AccordionGallery,{items,defaultIndex:0,orientation:narrow.matches?'vertical':'horizontal',gap:narrow.matches?6:10,expandRatio:narrow.matches ? .54:.52,tilt:narrow.matches?0:5}));
+}
+narrow.addEventListener('change',drawGallery);
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',drawGallery);
+drawGallery();
 }
   </script>
 </body>
