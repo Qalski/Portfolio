@@ -1239,7 +1239,8 @@ drawGallery();
      for(let j=1;j<slots.length;j++){
        const start=tops[j-1]+heights[j-1];
        const span=Math.max(1,start-(10+j*(innerWidth<760?9:15)));
-       const cover=Math.min(1,Math.max(0,(start-tops[j])/span));
+       const progress=Math.min(1,Math.max(0,(start-tops[j])/span));
+       const cover=progress*progress*(3-2*progress);
        for(let i=0;i<j;i++)depths[i]+=cover;
      }
    }
@@ -1249,8 +1250,10 @@ drawGallery();
      const depth=depths[i];
      const scale = Math.max(Math.min(settings.baseScale, 1), 1 - depth * settings.itemScale);
      const dim=1-Math.pow(1-dimStep,depth);
-     card.style.transform=depth?'scale('+scale.toFixed(4)+')':'';
-     card.style.setProperty('--shade',dim.toFixed(3));
+     const transform=depth?'scale('+scale.toFixed(4)+')':'';
+     const shade=dim.toFixed(3);
+     if(card.style.transform!==transform)card.style.transform=transform;
+     if(card.style.getPropertyValue('--shade')!==shade)card.style.setProperty('--shade',shade);
    });
  }
  function schedule(){if(!frame)frame=requestAnimationFrame(update)}
@@ -1259,6 +1262,47 @@ drawGallery();
  addEventListener('scroll',schedule,{passive:true});
  addEventListener('resize',measure);
  motion.addEventListener('change',measure);
+ // Ease large mouse-wheel steps. Keep touch, precision scrolling and inner panels native.
+ let wheelFrame=0,targetY=0,lastTime=0,position=0;
+ function stopWheel(){
+   cancelAnimationFrame(wheelFrame);
+   wheelFrame=0;
+ }
+ function glide(now){
+   const dt=Math.min(48,Math.max(1,now-lastTime));
+   lastTime=now;
+   position+=(targetY-position)*(1-Math.exp(-dt/78));
+   const done=Math.abs(targetY-position)<.75;
+   scrollTo({top:done?targetY:position,behavior:'instant'});
+   wheelFrame=done?0:requestAnimationFrame(glide);
+ }
+ function onWheel(e){
+   if(motion.matches||e.defaultPrevented||!e.cancelable||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||
+      e.deltaX||!e.deltaY||e.deltaMode===2||(!e.deltaMode&&Math.abs(e.deltaY)<50)||
+      e.target.closest('.card-nav__panel,textarea,select,[contenteditable]')||
+      Array.from(e.composedPath()).some(el=>el.classList?.contains('project-copy')&&el.scrollHeight>el.clientHeight+1)){
+     stopWheel();
+     return;
+   }
+   const delta=e.deltaY*(e.deltaMode===1?16:1);
+   if(!wheelFrame||delta*(targetY-scrollY)<0)position=targetY=scrollY;
+   const max=Math.max(0,document.documentElement.scrollHeight-innerHeight);
+   targetY=Math.max(0,Math.min(max,targetY+delta));
+   if(!wheelFrame&&targetY===scrollY)return;
+   e.preventDefault();
+   if(!wheelFrame){
+     lastTime=performance.now();
+     wheelFrame=requestAnimationFrame(glide);
+   }
+ }
+ function syncWheel(){
+   stopWheel();
+   removeEventListener('wheel',onWheel);
+   if(!motion.matches)addEventListener('wheel',onWheel,{passive:false});
+ }
+ for(const type of ['pointerdown','keydown','touchstart','hashchange','resize','blur'])addEventListener(type,stopWheel,{passive:true,capture:true});
+ motion.addEventListener('change',syncWheel);
+ syncWheel();
  document.addEventListener('focusin',e=>{
    const slot=e.target.closest('.scroll-stack__slot');
    if(slot && e.target.matches(':focus-visible') && slot.nextElementSibling && slot.nextElementSibling.getBoundingClientRect().top<e.target.getBoundingClientRect().bottom)
@@ -2414,7 +2458,7 @@ function ShapeGrid({
 const gridRoot=ReactDOM.createRoot(document.getElementById('portfolio-grid'));
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 function renderGrid(){
- gridRoot.render(motion.matches?null:h(ShapeGrid,{shape:'square',direction:'diagonal',lineColor:document.documentElement.dataset.theme==='dark'?'#263e34':'#b8c7ba',hoverColor:'#ffffff',hoverFillColor:'#ffffff',fillOpacity:.15,cellSize:40,speed:.5,fade:0,tiltX:0,tiltY:0,rainbow:false,dpr:Math.min(devicePixelRatio,2)}));
+ gridRoot.render(motion.matches?null:h(ShapeGrid,{shape:'square',direction:'diagonal',lineColor:document.documentElement.dataset.theme==='dark'?'#263e34':'#b8c7ba',hoverColor:'#ffffff',hoverFillColor:'#ffffff',fillOpacity:.15,cellSize:40,speed:.5,fade:0,tiltX:0,tiltY:0,rainbow:false,dpr:Math.min(devicePixelRatio,1.5)}));
 }
 window.addEventListener('iz-theme-change',renderGrid);
 motion.addEventListener('change',renderGrid);
