@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>
+  try { if(localStorage.getItem('iz-theme')==='dark') document.documentElement.dataset.theme='dark'; } catch {}
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Izham Haiqal’s portfolio. Information Systems Management student at UiTM, with projects in web development, databases and information systems.">
   <meta name="theme-color" content="#f6f4ee">
@@ -577,6 +580,29 @@ body {isolation:isolate;background:#e4e6dd}
 #portfolio-grid:empty {background-image:linear-gradient(#b8c7ba 1px,transparent 1px),linear-gradient(90deg,#b8c7ba 1px,transparent 1px);background-size:40px 40px}
 @media(prefers-reduced-motion:reduce){.scroll-stack-card{background:var(--paper)}}
 @media print{#portfolio-grid{display:none}}
+
+.theme-toggle{order:-1;margin-right:auto;display:grid;place-items:center;width:44px;height:44px;background:#ffffff14;color:#ffdc99;border:1px solid #ffffff38;border-radius:50%;cursor:pointer}
+.theme-toggle:hover{background:#ffffff29}
+.theme-toggle:focus-visible{outline:2px solid white;outline-offset:1px}
+html[data-theme=dark]{color-scheme:dark;--paper:#17231f;--ink:#f2f5ed;--muted:#becfc6;--line:#3d5148;--accent:#a4dfb9}
+[data-theme=dark] body,[data-theme=dark] #portfolio-grid{background-color:#091411}
+[data-theme=dark] #portfolio-grid:empty{background-image:linear-gradient(#263e34 1px,transparent 1px),linear-gradient(90deg,#263e34 1px,transparent 1px)}
+[data-theme=dark] .scroll-stack-card>.brand,[data-theme=dark] .contact{color:var(--ink)}
+[data-theme=dark] .about,[data-theme=dark] .scroll-stack-card:has(.about){background:#1c3028}
+[data-theme=dark] .education dl div{border-color:var(--line)}
+[data-theme=dark] .tag-list li{background:#30483d;color:#d5ebda}
+[data-theme=dark] .button.primary,[data-theme=dark] .contact .button,[data-theme=dark] .project-copy .text-link{background:#b2e3c2;color:#13291f}
+[data-theme=dark] .button:hover,[data-theme=dark] .project-copy .text-link:hover{background:#ffdc99;color:#13291f}
+[data-theme=dark] .button:focus-visible{outline-color:var(--ink)}
+[data-theme=dark] #gallery .ag-panel,[data-theme=dark] .projects .project{background:#21332c}
+[data-theme=dark] .work-bubbles p{background:#30493d;color:#e2f6e8}
+[data-theme=dark] .work-bubbles p+p{background:#49362f;color:#ffe5d8}
+[data-theme=dark] .work-bubbles strong span{color:inherit}
+[data-theme=dark] #portfolio-nav .card-nav__card{background:#2a4337!important;color:#edf9f1!important}
+[data-theme=dark] #portfolio-nav .card-nav__card:nth-child(2){background:#443b28!important}
+[data-theme=dark] #portfolio-nav .card-nav__card:nth-child(3){background:#49362f!important}
+[data-theme=dark] #portfolio-nav .card-nav__description{opacity:.9}
+[data-theme=dark] .theme-toggle{color:#e4ebff}
 </style>
 </head>
 <body id="top">
@@ -1359,6 +1385,15 @@ const CardNav = ({
   style
 }) => {
   const contentId = useId();
+  const [dark,setDark]=useState(document.documentElement.dataset.theme==='dark');
+  const switchTheme=()=>{
+    const next=dark?'light':'dark';
+    document.documentElement.dataset.theme=next;
+    setDark(!dark);
+    try{localStorage.setItem('iz-theme',next)}catch{}
+    window.dispatchEvent(new Event('iz-theme-change'));
+  };
+  const themeLabel=dark?'Switch to light mode':'Switch to dark mode';
   const rootRef = useRef(null);
   const panelRef = useRef(null);
   const contentRef = useRef(null);
@@ -1605,7 +1640,11 @@ const CardNav = ({
  h('div',{ref:barRef,className:BAR},
  h('button',{ref:menuRef,type:'button',className:MENU,'aria-expanded':open,'aria-controls':contentId,onClick:()=>setOpen(!open)},
  h('span',{className:BURGER,'aria-hidden':true},h('span',{className:LINE_TOP}),h('span',{className:LINE_BOTTOM})),
- h('span',{className:MENU_LABEL},word(WORD_OPEN,'Menu',open),word(WORD_CLOSE,'Close',!open)))),
+ h('span',{className:MENU_LABEL},word(WORD_OPEN,'Menu',open),word(WORD_CLOSE,'Close',!open))),
+ open && h('button',{type:'button',className:'theme-toggle',onClick:switchTheme,'aria-label':themeLabel,title:themeLabel},
+ h('svg',{width:22,height:22,viewBox:'0 0 24 24',stroke:'currentColor',strokeWidth:1.8,strokeLinecap:'round',strokeLinejoin:'round',fill:'none','aria-hidden':true},
+ dark?h('path',{d:'M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z',fill:'currentColor'}):
+ h('g',null,h('circle',{cx:12,cy:12,r:4}),h('path',{d:'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5'}))))),
  h('div',{ref:contentRef,id:contentId,className:CONTENT,'aria-hidden':!open},h('div',{className:CARDS},cards)),h('span',{className:RIM})));
 };
 const items=[
@@ -2367,8 +2406,9 @@ function ShapeGrid({
 const gridRoot=ReactDOM.createRoot(document.getElementById('portfolio-grid'));
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 function renderGrid(){
- gridRoot.render(motion.matches?null:h(ShapeGrid,{shape:'square',direction:'diagonal',lineColor:'#b8c7ba',hoverColor:'#ffffff',hoverFillColor:'#ffffff',fillOpacity:.15,cellSize:40,speed:.5,fade:0,tiltX:0,tiltY:0,rainbow:false,dpr:Math.min(devicePixelRatio,2)}));
+ gridRoot.render(motion.matches?null:h(ShapeGrid,{shape:'square',direction:'diagonal',lineColor:document.documentElement.dataset.theme==='dark'?'#263e34':'#b8c7ba',hoverColor:'#ffffff',hoverFillColor:'#ffffff',fillOpacity:.15,cellSize:40,speed:.5,fade:0,tiltX:0,tiltY:0,rainbow:false,dpr:Math.min(devicePixelRatio,2)}));
 }
+window.addEventListener('iz-theme-change',renderGrid);
 motion.addEventListener('change',renderGrid);
 renderGrid();
 }
