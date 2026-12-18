@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <script>
-  try { if(localStorage.getItem('iz-theme')==='dark') document.documentElement.dataset.theme='dark'; } catch {}
+  try { if(localStorage.getItem('iz-theme')==='light') document.documentElement.dataset.theme='light'; } catch {}
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Izham Haiqal’s portfolio. Information Systems Management student at UiTM, with projects in web development, databases and information systems.">
@@ -530,12 +530,12 @@
 }
 
 
-#portfolio-nav{position:fixed;right:clamp(12px,3vw,48px);top:12px;z-index:120;width:min(350px,calc(100vw - 24px));pointer-events:none}
+#portfolio-nav{position:fixed;right:clamp(12px,3vw,48px);top:12px;z-index:120;width:min(320px,calc(100vw - 24px));pointer-events:none}
 #portfolio-nav .card-nav__panel{display:block;pointer-events:auto;left:auto;width:100%;background:var(--forest);color:var(--paper)}
-#portfolio-nav .card-nav:not([data-shown]) .card-nav__panel{width:112px;border-radius:32px}
-#portfolio-nav .card-nav__content{left:auto;width:min(350px,calc(100vw - 24px));max-height:calc(100dvh - 84px);overflow:auto}
+#portfolio-nav .card-nav:not([data-shown]) .card-nav__panel{width:102px;border-radius:26px}
+#portfolio-nav .card-nav__content{left:auto;width:min(320px,calc(100vw - 24px));max-height:calc(100dvh - 84px);overflow:auto}
 #portfolio-nav .card-nav__bar{display:flex;justify-content:flex-end}
-#portfolio-nav .card-nav__menu{margin:0;width:96px;justify-content:center}
+#portfolio-nav .card-nav__menu{margin:0;width:88px;justify-content:center}
 #portfolio-nav span{margin:0}
 #portfolio-nav .card-nav__link{min-height:34px;opacity:1}
 #portfolio-nav a:focus-visible{outline:2px solid currentColor}
@@ -603,6 +603,14 @@ html[data-theme=dark]{color-scheme:dark;--paper:#17231f;--ink:#f2f5ed;--muted:#b
 [data-theme=dark] #portfolio-nav .card-nav__card:nth-child(3){background:#49362f!important}
 [data-theme=dark] #portfolio-nav .card-nav__description{opacity:.9}
 [data-theme=dark] .theme-toggle{color:#e4ebff}
+#portfolio-nav .theme-toggle{width:38px;height:38px}
+#portfolio-nav .theme-toggle svg{width:19px;height:19px}
+#portfolio-nav .card-nav__card{padding:11px 12px 9px;gap:6px}
+#portfolio-nav .card-nav__label{font-size:16px}
+#portfolio-nav .card-nav__link,#portfolio-nav .card-nav__menu{font-size:13px}
+#portfolio-nav .card-nav__links{column-gap:13px}
+#portfolio-nav .card-nav__link{gap:6px;min-height:32px}
+@media(pointer:coarse){#portfolio-nav .theme-toggle{width:42px;height:42px}#portfolio-nav .card-nav__link{min-height:38px}}
 </style>
 </head>
 <body id="top">
@@ -1635,7 +1643,7 @@ const CardNav = ({
  h('div',{className:CARD_HEAD},h('span',{className:LABEL},item.label),h('p',{className:DESCRIPTION},item.description)),
  h('ul',{className:LINKS},item.links.map(([title,href])=>h('li',{key:title},
  h('a',{className:LINK,href,tabIndex:open?0:-1,onClick:()=>setOpen(false)},h('span',{'aria-hidden':true},href.startsWith('#')?'→':'↗'),title))))));
- return h('div',{ref:rootRef,className:ROOT,'data-open':open?'':undefined,'data-shown':shown||open?'':undefined,'data-narrow':narrow?'':undefined,style:{...vars,'--cn-bar':'52px','--cn-text':'#f6f4ee'},onPointerEnter,onPointerLeave},
+ return h('div',{ref:rootRef,className:ROOT,'data-open':open?'':undefined,'data-shown':shown||open?'':undefined,'data-narrow':narrow?'':undefined,style:{...vars,'--cn-bar':'48px','--cn-gap':'6px','--cn-inset':'7px','--cn-text':'#f6f4ee'},onPointerEnter,onPointerLeave},
  h('nav',{ref:panelRef,className:PANEL,'aria-label':'Main navigation'},
  h('div',{ref:barRef,className:BAR},
  h('button',{ref:menuRef,type:'button',className:MENU,'aria-expanded':open,'aria-controls':contentId,onClick:()=>setOpen(!open)},
