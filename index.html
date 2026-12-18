@@ -154,166 +154,400 @@
   .scroll-stack-card {grid-template-columns:minmax(0,1fr)}
 }
 
-.gooey-nav {
-  --gn-pad: 6px;
-  --gn-gap: 4px;
-  --gn-font: 14px;
-  --gn-x: 16px;
-  --gn-y: 9px;
+.card-nav {
   position: relative;
+  width: 100%;
+  max-width: var(--cn-max);
+  height: var(--cn-bar);
+  margin: 0 auto;
+  font-size: 14px;
+  line-height: 1.4;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card-nav__panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 10;
+  height: var(--cn-bar);
+  border-radius: var(--cn-radius);
+  overflow: hidden;
+  background: var(--cn-panel);
+  box-shadow: var(--cn-shadow);
+  -webkit-backdrop-filter: var(--cn-blur);
+  backdrop-filter: var(--cn-blur);
+}
+
+.card-nav__rim {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px var(--cn-edge),
+    inset 0 1px 0 var(--cn-highlight);
+  pointer-events: none;
+}
+
+.card-nav__bar {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: var(--cn-bar);
+  padding: 0 var(--cn-inset);
+  box-sizing: border-box;
+}
+
+.card-nav__menu {
   display: inline-flex;
-  max-width: 100%;
-  font-size: var(--gn-font);
-  line-height: 1.2;
+  align-items: center;
+  gap: 10px;
+  justify-self: start;
+  height: calc(var(--cn-bar) - var(--cn-inset) * 2);
+  padding: 0 14px 0 16px;
+  border: 0;
+  border-radius: calc(var(--cn-radius) - var(--cn-inset));
+  background: none;
+  color: var(--cn-text);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  transition: background-color 0.2s ease;
 }
 
-.gooey-nav--sm {
-  --gn-pad: 5px;
-  --gn-gap: 2px;
-  --gn-font: 13px;
-  --gn-x: 13px;
-  --gn-y: 7px;
+.card-nav__menu[data-icon-only] {
+  justify-content: center;
+  width: calc(var(--cn-bar) - var(--cn-inset) * 2);
+  padding: 0;
 }
 
-.gooey-nav--lg {
-  --gn-pad: 7px;
-  --gn-gap: 6px;
-  --gn-font: 16px;
-  --gn-x: 20px;
-  --gn-y: 11px;
+.card-nav__menu:hover {
+  background: var(--cn-hover);
 }
 
-.gooey-nav--framed {
-  padding: var(--gn-pad);
-  border-radius: 999px;
-  background: var(--gn-frame);
-  box-shadow: var(--gn-frame-shadow);
-  -webkit-backdrop-filter: blur(20px) saturate(1.6);
-  backdrop-filter: blur(20px) saturate(1.6);
+.card-nav__menu:focus-visible,
+.card-nav__logo:focus-visible,
+.card-nav__cta:focus-visible,
+.card-nav__link:focus-visible {
+  outline: 2px solid var(--cn-ring);
+  outline-offset: 2px;
 }
 
-.gooey-nav__stage {
+.card-nav__burger {
   position: relative;
-  max-width: 100%;
+  width: 18px;
+  height: 12px;
 }
 
-.gooey-nav__canvas {
+.card-nav__line {
   position: absolute;
-  top: 0;
   left: 0;
-  pointer-events: none;
+  width: 100%;
+  height: 1.5px;
+  border-radius: 2px;
+  background: currentColor;
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.gooey-nav__fallback {
+.card-nav__line--top {
+  top: 2.25px;
+}
+
+.card-nav__line--bottom {
+  top: 8.25px;
+}
+
+.card-nav[data-open] .card-nav__line--top {
+  top: 5.25px;
+  transform: rotate(45deg);
+}
+
+.card-nav[data-open] .card-nav__line--bottom {
+  top: 5.25px;
+  transform: rotate(-45deg);
+}
+
+.card-nav__menu-label {
+  position: relative;
+  display: inline-grid;
+  overflow: hidden;
+}
+
+.card-nav__word {
+  grid-area: 1 / 1;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-nav__word--close {
+  transform: translateY(110%);
+}
+
+.card-nav[data-open] .card-nav__word--open {
+  transform: translateY(-110%);
+}
+
+.card-nav[data-open] .card-nav__word--close {
+  transform: translateY(0);
+}
+
+.card-nav__logo {
+  display: inline-flex;
+  align-items: center;
+  justify-self: center;
+  height: var(--cn-logo);
+  color: var(--cn-text);
+  text-decoration: none;
+  outline: none;
+}
+
+.card-nav__logo img,
+.card-nav__logo svg {
+  display: block;
+  height: 100%;
+  width: auto;
+}
+
+.card-nav__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: end;
+  height: calc(var(--cn-bar) - var(--cn-inset) * 2);
+  padding: 0 16px;
+  border: 0;
+  border-radius: calc(var(--cn-radius) - var(--cn-inset));
+  background: var(--cn-cta);
+  box-shadow: var(--cn-cta-shadow);
+  color: var(--cn-cta-ink);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  outline: none;
+  transition: filter 0.2s ease;
+}
+
+.card-nav__cta:hover {
+  filter: var(--cn-cta-hover);
+}
+
+.card-nav[data-narrow] .card-nav__bar {
+  grid-template-columns: auto 1fr auto;
+}
+
+.card-nav[data-narrow] .card-nav__logo {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  padding-left: 14px;
+}
+
+.card-nav[data-narrow] .card-nav__menu {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+}
+
+.card-nav__content {
   position: absolute;
-  top: 0;
+  top: var(--cn-bar);
+  right: 0;
   left: 0;
-  display: none;
-  border-radius: 999px;
-  background: var(--gn-pill);
-  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cn-gap);
+  padding: 0 var(--cn-inset) var(--cn-inset);
+  box-sizing: border-box;
+  perspective: 900px;
 }
 
-.gooey-nav__list {
+.card-nav__content {
+  visibility: hidden;
+}
+
+.card-nav[data-shown] .card-nav__content {
+  visibility: visible;
+}
+
+.card-nav__cards {
+  display: flex;
+  gap: var(--cn-gap);
+}
+
+.card-nav[data-narrow] .card-nav__cards {
+  flex-direction: column;
+}
+
+.card-nav__card {
   position: relative;
   display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  min-height: var(--cn-card);
+  padding: 16px 16px 14px;
+  border-radius: calc(var(--cn-radius) - var(--cn-inset));
+  box-sizing: border-box;
+  background: var(--cn-tile);
+  box-shadow: var(--cn-tile-rim);
+  color: var(--cn-text);
+  transform-origin: 50% 0;
+  will-change: transform, opacity;
+}
+
+.card-nav[data-narrow] .card-nav__card {
+  flex: none;
+  min-height: 0;
+  gap: 10px;
+  padding: 14px 14px 12px;
+}
+
+.card-nav[data-narrow] .card-nav__links {
+  flex-direction: row;
   flex-wrap: wrap;
-  gap: var(--gn-gap);
+  gap: 2px 16px;
+}
+
+.card-nav__card[data-tinted] {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 4px 10px -4px rgba(0, 0, 0, 0.45);
+}
+
+.card-nav__card-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.card-nav__label {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.card-nav__description {
   margin: 0;
+  color: var(--cn-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.card-nav__card[data-tinted] .card-nav__description {
+  color: inherit;
+  opacity: 0.7;
+}
+
+.card-nav__links {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: auto 0 0;
   padding: 0;
   list-style: none;
 }
 
-.gooey-nav__list--active {
-  position: absolute;
-  inset: 0;
-  color: var(--gn-active-ink);
-  visibility: hidden;
-  clip-path: inset(100%);
-  pointer-events: none;
-}
-
-.gooey-nav__item {
-  display: flex;
-}
-
-.gooey-nav__link {
+.card-nav__link {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: var(--gn-y) var(--gn-x);
-  border: none;
-  border-radius: 999px;
+  padding: 3px 0;
+  border: 0;
+  border-radius: 6px;
   background: none;
-  color: var(--gn-muted);
-  font: inherit;
+  color: inherit;
+  font-family: inherit;
+  font-size: 14px;
   font-weight: 500;
   text-decoration: none;
-  white-space: nowrap;
   cursor: pointer;
-  transition: color 0.2s ease;
-  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  opacity: 0.82;
+  transition: opacity 0.2s ease;
 }
 
-.gooey-nav__list--active .gooey-nav__link {
-  color: inherit;
+.card-nav__link:hover {
+  opacity: 1;
 }
 
-.gooey-nav__item[data-active] .gooey-nav__link {
-  color: var(--gn-ink);
-}
-
-.gooey-nav__link:focus-visible {
-  outline: 2px solid var(--gn-ink);
-  outline-offset: 2px;
-}
-
-.gooey-nav__icon {
-  display: inline-flex;
+.card-nav__arrow {
+  position: relative;
+  display: inline-block;
   flex: none;
+  width: 14px;
+  height: 14px;
+  overflow: hidden;
 }
 
-.gooey-nav__icon svg {
-  width: 1.15em;
-  height: 1.15em;
-}
-
-
-.gooey-nav__rim {
+.card-nav__arrow-icon {
   position: absolute;
   inset: 0;
-  border-radius: inherit;
-  box-shadow:
-    inset 0 0 0 1px var(--gn-frame-edge),
-    inset 0 1px 0 var(--gn-frame-highlight);
-  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (hover: hover) {
-  .gooey-nav__link:hover {
-    color: var(--gn-ink);
+.card-nav__arrow-icon--in {
+  transform: translate(-110%, 110%);
+}
+
+.card-nav__link:hover .card-nav__arrow-icon--out,
+.card-nav__link:focus-visible .card-nav__arrow-icon--out {
+  transform: translate(110%, -110%);
+}
+
+.card-nav__link:hover .card-nav__arrow-icon--in,
+.card-nav__link:focus-visible .card-nav__arrow-icon--in {
+  transform: translate(0, 0);
+}
+
+.card-nav__cta--wide {
+  display: flex;
+  width: 100%;
+  height: 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-nav__line,
+  .card-nav__word,
+  .card-nav__arrow-icon {
+    transition: none;
   }
 }
 
 
-#portfolio-nav{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:100}
-#portfolio-nav nav{background:var(--forest);border-radius:28px;display:flex;flex-direction:column;gap:4px;padding:6px;color:var(--paper)}
-#portfolio-nav ul{flex-direction:column;flex-wrap:nowrap}
-#portfolio-nav .gooey-nav__link,#portfolio-nav>nav>a{margin:0;display:flex;align-items:center;justify-content:center;width:112px;height:44px;text-decoration:none;padding:0}
+#portfolio-nav{position:fixed;right:clamp(12px,3vw,48px);top:12px;z-index:120;width:min(350px,calc(100vw - 24px));pointer-events:none}
+#portfolio-nav .card-nav__panel{display:block;pointer-events:auto;left:auto;width:100%;background:var(--forest);color:var(--paper)}
+#portfolio-nav .card-nav:not([data-shown]) .card-nav__panel{width:112px;border-radius:32px}
+#portfolio-nav .card-nav__content{left:auto;width:min(350px,calc(100vw - 24px));max-height:calc(100dvh - 84px);overflow:auto}
+#portfolio-nav .card-nav__bar{display:flex;justify-content:flex-end}
+#portfolio-nav .card-nav__menu{margin:0;width:96px;justify-content:center}
 #portfolio-nav span{margin:0}
-#portfolio-nav .gooey-nav__label{display:inline}
-#portfolio-nav svg{display:none}
-#portfolio-nav .gooey-nav__canvas{max-width:none}
-@media(min-width:1101px) and (min-height:370px){body{padding-right:142px}}
-@media(max-width:1100px),(max-height:369px){
-#portfolio-nav{top:auto;bottom:calc(10px + env(safe-area-inset-bottom));right:12px;transform:none}
-#portfolio-nav nav,#portfolio-nav ul{flex-direction:row}
-#portfolio-nav .gooey-nav__link,#portfolio-nav>nav>a{width:44px}
-#portfolio-nav svg{display:block}
-#portfolio-nav .gooey-nav__label,#portfolio-nav>nav>a>span{display:none}
-body{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
-html{scroll-padding-bottom:80px}
-}
+#portfolio-nav .card-nav__link{min-height:34px;opacity:1}
+#portfolio-nav a:focus-visible{outline:2px solid currentColor}
+#portfolio-nav a:hover{text-decoration:underline}
+#portfolio-nav .card-nav__menu-label{display:grid}
+#portfolio-nav .card-nav__burger,#portfolio-nav .card-nav__line,#portfolio-nav .card-nav__word,#portfolio-nav .card-nav__label{display:block}
+#portfolio-nav .card-nav__cards{flex-direction:column}
+#portfolio-nav .card-nav__card{min-height:0;flex:none}
+#portfolio-nav .card-nav__links{flex-direction:row;flex-wrap:wrap;gap:4px 16px}
+#portfolio-nav .card-nav__link span{display:inline}
+#portfolio-nav details{pointer-events:auto;background:var(--forest);color:var(--paper);padding:12px 20px;border-radius:24px;margin-left:auto;width:fit-content}
+#portfolio-nav details nav{flex-direction:column;gap:10px}
+#portfolio-nav summary{cursor:pointer}
+#portfolio-nav .card-nav__menu{padding:0 8px}
+#portfolio-nav .card-nav__menu:focus-visible{outline:2px solid var(--paper)}
 @media print{#portfolio-nav{display:none}}
 </style>
 </head>
@@ -322,13 +556,7 @@ html{scroll-padding-bottom:80px}
   <header class="site-header">
     <div class="shell header-inner">
       <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">ih.</span> IzPortfolio</a>
-      <div id="portfolio-nav"><nav aria-label="Main navigation">
-        <a href="#top" aria-label="Home"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"/></svg><span>Home</span></a>
-        <a href="#work" aria-label="Work"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>Work</span></a>
-        <a href="#about" aria-label="About"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0"/></svg><span>About</span></a>
-        <a href="#experience" aria-label="Experience"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v13H3zM9 7V4h6v3M3 12q9 4 18 0M12 13v3"/></svg><span>Experience</span></a>
-        <a href="#contact" aria-label="Contact"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg><span>Contact</span></a>
-      </nav></div>
+      <div id="portfolio-nav"><details><summary>Menu</summary><nav aria-label="Main navigation"><a href="#top">Home</a><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav></details></div>
     </div>
   </header>
 
@@ -981,777 +1209,386 @@ drawGallery();
 })();
   </script>
   <script>
-// React Bits GooeyNav, adapted for the static portfolio.
+// React Bits CardNav adapted for the portfolio's browser-loaded React.
 if(window.React && window.ReactDOM && window.ResizeObserver){
-const {useEffect,useLayoutEffect,useRef,useState,createElement:h}=React;
-const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
-
+const {useEffect,useId,useLayoutEffect,useRef,useState,createElement:h}=React;
 const THEMES = {
   dark: {
-    '--gn-frame': 'rgba(38, 35, 46, 0.66)',
-    '--gn-frame-edge': 'rgba(255, 255, 255, 0.08)',
-    '--gn-frame-highlight': 'rgba(255, 255, 255, 0.07)',
-    '--gn-frame-shadow': '0 22px 44px -20px rgba(0, 0, 0, 0.8), 0 6px 16px -8px rgba(0, 0, 0, 0.5)',
-    '--gn-ink': '#f4f4f5',
-    '--gn-muted': 'rgba(244, 244, 245, 0.62)'
+    '--cn-panel': 'rgba(38, 35, 46, 0.72)',
+    '--cn-solid': '#26232e',
+    '--cn-edge': 'rgba(255, 255, 255, 0.08)',
+    '--cn-highlight': 'rgba(255, 255, 255, 0.07)',
+    '--cn-shadow': '0 24px 48px -20px rgba(0, 0, 0, 0.8), 0 6px 16px -8px rgba(0, 0, 0, 0.5)',
+    '--cn-text': '#f4f4f5',
+    '--cn-muted': 'rgba(244, 244, 245, 0.56)',
+    '--cn-hover': 'rgba(255, 255, 255, 0.06)',
+    '--cn-ring': 'rgba(244, 244, 245, 0.55)',
+    '--cn-tile': 'linear-gradient(180deg, #34303d 0%, #27242f 100%)',
+    '--cn-tile-rim':
+      'inset 0 0 0 1px rgba(255, 255, 255, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 4px 10px -4px rgba(0, 0, 0, 0.6)',
+    '--cn-cta': 'linear-gradient(180deg, #ffffff 0%, #ebebf0 100%)',
+    '--cn-cta-ink': '#121016',
+    '--cn-cta-shadow': 'inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 6px 16px -6px rgba(0, 0, 0, 0.6)',
+    '--cn-cta-hover': 'brightness(0.94)'
   },
   light: {
-    '--gn-frame': 'rgba(240, 240, 243, 0.8)',
-    '--gn-frame-edge': 'rgba(24, 24, 27, 0.07)',
-    '--gn-frame-highlight': 'rgba(255, 255, 255, 0.95)',
-    '--gn-frame-shadow': '0 22px 44px -22px rgba(24, 24, 27, 0.3), 0 6px 16px -10px rgba(24, 24, 27, 0.16)',
-    '--gn-ink': '#27272a',
-    '--gn-muted': 'rgba(39, 39, 42, 0.62)'
+    '--cn-panel': 'rgba(244, 244, 246, 0.84)',
+    '--cn-solid': '#f4f4f6',
+    '--cn-edge': 'rgba(24, 24, 27, 0.07)',
+    '--cn-highlight': 'rgba(255, 255, 255, 0.95)',
+    '--cn-shadow': '0 24px 48px -24px rgba(24, 24, 27, 0.3), 0 6px 16px -10px rgba(24, 24, 27, 0.16)',
+    '--cn-text': '#18181b',
+    '--cn-muted': 'rgba(24, 24, 27, 0.56)',
+    '--cn-hover': 'rgba(24, 24, 27, 0.05)',
+    '--cn-ring': 'rgba(24, 24, 27, 0.45)',
+    '--cn-tile': 'linear-gradient(180deg, #ffffff 0%, #f8f8fa 100%)',
+    '--cn-tile-rim':
+      'inset 0 0 0 1px rgba(24, 24, 27, 0.07), inset 0 1px 0 rgba(255, 255, 255, 1), 0 4px 10px -5px rgba(24, 24, 27, 0.22)',
+    '--cn-cta': 'linear-gradient(180deg, #2c2c31 0%, #18181b 100%)',
+    '--cn-cta-ink': '#ffffff',
+    '--cn-cta-shadow': 'inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 6px 14px -6px rgba(24, 24, 27, 0.45)',
+    '--cn-cta-hover': 'brightness(1.25)'
   }
 };
 
-const PILLS = {
-  dark: { color: '#f4f4f5', hover: 'rgba(255, 255, 255, 0.08)', shadow: 0.4 },
-  light: { color: '#27272a', hover: 'rgba(24, 24, 27, 0.06)', shadow: 0.2 }
+const ROOT = 'card-nav';
+const PANEL = 'card-nav__panel';
+const RIM = 'card-nav__rim';
+const BAR = 'card-nav__bar';
+const MENU = 'card-nav__menu';
+const BURGER = 'card-nav__burger';
+const LINE_TOP = 'card-nav__line card-nav__line--top';
+const LINE_BOTTOM = 'card-nav__line card-nav__line--bottom';
+const MENU_LABEL = 'card-nav__menu-label';
+const WORD_OPEN = 'card-nav__word card-nav__word--open';
+const WORD_CLOSE = 'card-nav__word card-nav__word--close';
+const LOGO = 'card-nav__logo';
+const CTA = 'card-nav__cta';
+const CTA_WIDE = 'card-nav__cta card-nav__cta--wide';
+const CONTENT = 'card-nav__content';
+const CARDS = 'card-nav__cards';
+const CARD = 'card-nav__card';
+const CARD_HEAD = 'card-nav__card-head';
+const LABEL = 'card-nav__label';
+const DESCRIPTION = 'card-nav__description';
+const LINKS = 'card-nav__links';
+const LINK = 'card-nav__link';
+const ARROW = 'card-nav__arrow';
+const ARROW_OUT = 'card-nav__arrow-icon card-nav__arrow-icon--out';
+const ARROW_IN = 'card-nav__arrow-icon card-nav__arrow-icon--in';
+
+const DEFAULT_ITEMS = [];
+
+const NARROW = 560;
+const EASE_OUT = 'cubic-bezier(0.22, 1, 0.36, 1)';
+
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+const easeOut = t => 1 - (1 - t) ** 3;
+
+const contrastInk = color => {
+  const hex = String(color || '')
+    .trim()
+    .replace('#', '');
+  if (!/^([0-9a-f]{3}|[0-9a-f]{6})$/i.test(hex)) return null;
+  const full =
+    hex.length === 3
+      ? hex
+          .split('')
+          .map(c => c + c)
+          .join('')
+      : hex;
+  const channel = index => {
+    const value = parseInt(full.slice(index, index + 2), 16) / 255;
+    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  };
+  const luminance = 0.2126 * channel(0) + 0.7152 * channel(2) + 0.0722 * channel(4);
+  return luminance > 0.36 ? '#121016' : '#ffffff';
 };
 
-const SIZES = { sm: 'gooey-nav--sm', md: 'gooey-nav--md', lg: 'gooey-nav--lg' };
-
-const DEFAULT_ITEMS = [
-  { label: 'Home', href: '#' },
-  { label: 'Work', href: '#' },
-  { label: 'About', href: '#' },
-  { label: 'Contact', href: '#' }
-];
-
-const MAX_DROPS = 32;
-const MAX_PILLS = 4;
-const MARGIN = 72;
-
-const VERTEX = `#version 300 es
-in vec2 aPosition;
-void main() {
-  gl_Position = vec4(aPosition, 0.0, 1.0);
-}
-`;
-
-const FRAGMENT = `#version 300 es
-precision highp float;
-
-uniform vec2 uSize;
-uniform float uRatio;
-uniform vec4 uPills[${MAX_PILLS}];
-uniform vec4 uHover;
-uniform vec4 uDrops[${MAX_DROPS}];
-uniform vec2 uTails[${MAX_DROPS}];
-uniform vec3 uTints[${MAX_DROPS}];
-uniform int uCount;
-uniform float uSmooth;
-uniform vec3 uPill;
-uniform vec4 uHoverColor;
-uniform float uShadow;
-
-out vec4 outColor;
-
-float sdPill(vec2 p, vec4 box) {
-  vec2 extent = max(box.zw, vec2(0.0));
-  float r = min(extent.x, extent.y);
-  vec2 q = abs(p - box.xy) - extent + r;
-  return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
-}
-
-float sdCapsule(vec2 p, vec2 a, vec2 b, float r) {
-  vec2 pa = p - a;
-  vec2 ba = b - a;
-  float h = clamp(dot(pa, ba) / max(dot(ba, ba), 0.0001), 0.0, 1.0);
-  return length(pa - ba * h) - r;
-}
-
-vec4 blend(vec4 a, vec4 b, float k) {
-  float h = clamp(0.5 + 0.5 * (b.w - a.w) / k, 0.0, 1.0);
-  return vec4(mix(b.rgb, a.rgb, h), mix(b.w, a.w, h) - k * h * (1.0 - h));
-}
-
-vec4 field(vec2 p) {
-  vec4 shape = vec4(uPill, 1e5);
-  for (int i = 0; i < ${MAX_PILLS}; i++) {
-    vec4 pill = uPills[i];
-    if (pill.z <= 0.0) continue;
-    shape = blend(shape, vec4(uPill, sdPill(p, pill)), uSmooth);
-  }
-  for (int i = 0; i < ${MAX_DROPS}; i++) {
-    if (i >= uCount) break;
-    vec4 drop = uDrops[i];
-    if (drop.z <= 0.0) continue;
-    float d = sdCapsule(p, drop.xy, drop.xy - uTails[i], drop.z);
-    if (d > shape.w + uSmooth) continue;
-    shape = blend(shape, vec4(uTints[i], d), uSmooth);
-  }
-  return shape;
-}
-
-void main() {
-  vec2 p = vec2(gl_FragCoord.x, uSize.y * uRatio - gl_FragCoord.y) / uRatio;
-  vec4 shape = field(p);
-  float d = shape.w;
-  float aa = max(fwidth(d), 0.35);
-  float body = clamp(0.5 - d / aa, 0.0, 1.0);
-
-  vec2 grad = vec2(dFdx(d), -dFdy(d));
-  vec2 n = length(grad) > 0.0001 ? normalize(grad) : vec2(0.0, 1.0);
-  float rim = (1.0 - smoothstep(0.0, 1.6, -d)) * max(0.0, -n.y) * 0.3;
-  vec3 fill = mix(shape.rgb, vec3(1.0), rim) * (1.0 - 0.06 * max(0.0, n.y) * (1.0 - smoothstep(0.0, 6.0, -d)));
-
-  float lifted = field(p - vec2(0.0, 3.0)).w;
-  float shadow = (1.0 - smoothstep(-3.0, 9.0, lifted)) * uShadow * (1.0 - body);
-
-  float hover = clamp(0.5 - sdPill(p, uHover) / aa, 0.0, 1.0) * uHoverColor.a;
-
-  vec4 color = vec4(0.0, 0.0, 0.0, shadow);
-  color = vec4(uHoverColor.rgb * hover, hover) + color * (1.0 - hover);
-  color = vec4(fill * body, body) + color * (1.0 - body);
-  outColor = color;
-}
-`;
-
-const parse = value => {
-  const match = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(value).trim());
-  if (match) {
-    const hex = match[1].length === 3 ? match[1].replace(/./g, digit => digit + digit) : match[1];
-    return [0, 2, 4].map(index => parseInt(hex.slice(index, index + 2), 16) / 255).concat(1);
-  }
-  const rgba = /rgba?\(([^)]+)\)/i.exec(String(value));
-  if (rgba) {
-    const parts = rgba[1].split(',').map(part => parseFloat(part));
-    return [parts[0] / 255, parts[1] / 255, parts[2] / 255, parts[3] ?? 1];
-  }
-  return [1, 1, 1, 1];
-};
-
-const contrastInk = rgb => (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2] > 0.55 ? '#18161d' : '#ffffff');
-
-const clamp01 = value => Math.min(1, Math.max(0, value));
-
-const travelEase = t => {
-  const x = clamp01(t);
-  return x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2;
-};
-
-const bezier = (a, b, c, d, t) => {
-  const u = 1 - t;
-  return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * d;
-};
-
-const pillPath = (x, y, w, h) => {
-  if (w <= 0.5 || h <= 0.5) return '';
-  const r = Math.min(w, h) / 2;
-  return `M${x + r},${y}H${x + w - r}A${r},${r} 0 0 1 ${x + w},${y + r}V${y + h - r}A${r},${r} 0 0 1 ${x + w - r},${y + h}H${x + r}A${r},${r} 0 0 1 ${x},${y + h - r}V${y + r}A${r},${r} 0 0 1 ${x + r},${y}Z`;
-};
-
-const compile = (gl, type, source) => {
-  const shader = gl.createShader(type);
-  gl.shaderSource(shader, source);
-  gl.compileShader(shader);
-  return shader;
-};
-
-const UNIFORMS = [
-  'uSize',
-  'uRatio',
-  'uPills',
-  'uHover',
-  'uDrops',
-  'uTails',
-  'uTints',
-  'uCount',
-  'uSmooth',
-  'uPill',
-  'uHoverColor',
-  'uShadow'
-];
-
-const build = gl => {
-  const program = gl.createProgram();
-  gl.attachShader(program, compile(gl, gl.VERTEX_SHADER, VERTEX));
-  gl.attachShader(program, compile(gl, gl.FRAGMENT_SHADER, FRAGMENT));
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    gl.deleteProgram(program);
-    return null;
-  }
-  const uniforms = Object.fromEntries(UNIFORMS.map(name => [name, gl.getUniformLocation(program, name)]));
-  const buffer = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-  return { program, uniforms, buffer, position: gl.getAttribLocation(program, 'aPosition') };
-};
-
-const GooeyNav = ({
+const CardNav = ({
+  logo,
+  logoAlt = 'Logo',
+  logoHref = '#',
   items = DEFAULT_ITEMS,
-  initialActiveIndex = 0,
-  activeIndex,
-  onChange,
+  cta,
   theme = 'dark',
-  color,
-  activeTextColor,
-  colors = [],
-  size = 'md',
-  frame = true,
-  animationTime = 600,
-  particleCount = 15,
-  timeVariance = 300,
-  spread = 56,
-  gooeyness = 0.5,
-  wobble = 0.5,
-  hoverEffect = true,
+  surface = 'glass',
+  openOn = 'click',
+  cardEffect = 'rise',
+  stagger = 0.12,
+  bounce = 0.2,
+  speed = 1,
+  cardHeight = 176,
+  maxWidth = 800,
+  accentColor,
+  menuLabel = true,
+  intro = true,
+  defaultOpen = false,
+  open: openProp,
+  onOpenChange,
+  linkComponent: LinkComponent = 'a',
+  onLinkClick,
+  ariaLabel = 'Main',
   className = '',
   style
 }) => {
-  const [innerIndex, setInnerIndex] = useState(initialActiveIndex);
-  const current = Math.min(Math.max(0, activeIndex ?? innerIndex), Math.max(0, items.length - 1));
-  const stageRef = useRef(null);
-  const canvasRef = useRef(null);
-  const listRef = useRef(null);
-  const overlayRef = useRef(null);
-  const fallbackRef = useRef(null);
+  const contentId = useId();
+  const rootRef = useRef(null);
+  const panelRef = useRef(null);
+  const contentRef = useRef(null);
+  const menuRef = useRef(null);
+  const cardRefs = useRef([]);
   const engineRef = useRef(null);
-  const indexRef = useRef(current);
-  indexRef.current = current;
-  const palette = theme === 'light' ? 'light' : 'dark';
-  const pillColor = color || PILLS[palette].color;
-  const pillRgb = parse(pillColor);
+  const leaveRef = useRef(0);
+  const barRef = useRef(null);
+  const introRef = useRef(intro);
+  const [openState, setOpenState] = useState(defaultOpen);
+  const [narrow, setNarrow] = useState(false);
+  const [shown, setShown] = useState(defaultOpen);
+
+  const controlled = openProp !== undefined;
+  const hasCta = Boolean(cta);
+  const open = controlled ? openProp : openState;
+
   const settings = {
-    animationTime,
-    particleCount,
-    timeVariance,
-    spread,
-    gooeyness,
-    wobble,
-    hoverEffect,
-    pillRgb,
-    tints: colors.map(parse),
-    hoverRgb: parse(PILLS[palette].hover),
-    shadow: PILLS[palette].shadow
+    open,
+    cardEffect,
+    stagger: clamp(stagger, 0, 0.3),
+    bounce: clamp(bounce, 0, 1),
+    speed: clamp(speed, 0.2, 3)
   };
   const settingsRef = useRef(settings);
   settingsRef.current = settings;
 
-  const select = index => {
-    if (index === current) return;
-    if (activeIndex === undefined) setInnerIndex(index);
-    onChange?.(index, items[index]);
+  const palette = THEMES[theme] ?? THEMES.dark;
+  const vars = {
+    ...palette,
+    '--cn-max': `${maxWidth}px`,
+    '--cn-bar': '60px',
+    '--cn-inset': '8px',
+    '--cn-gap': '8px',
+    '--cn-radius': '18px',
+    '--cn-logo': '24px',
+    '--cn-card': `${cardHeight}px`
   };
+  if (surface === 'glass') vars['--cn-blur'] = 'blur(20px) saturate(1.6)';
+  if (surface === 'solid') {
+    vars['--cn-panel'] = palette['--cn-solid'];
+    vars['--cn-blur'] = 'none';
+  }
+  if (accentColor) {
+    vars['--cn-cta'] = accentColor;
+    vars['--cn-cta-ink'] = contrastInk(accentColor) || '#ffffff';
+    vars['--cn-cta-shadow'] = 'inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 6px 16px -6px rgba(0, 0, 0, 0.45)';
+    vars['--cn-cta-hover'] = 'brightness(1.08)';
+  }
 
-  useIsomorphicLayoutEffect(() => {
-    const stage = stageRef.current;
-    const canvas = canvasRef.current;
-    const list = listRef.current;
-    const overlay = overlayRef.current;
-    const fallback = fallbackRef.current;
-    if (!stage || !canvas || !list || !overlay || !fallback) return;
+  const setOpen = next => {
+    if (next === open) return;
+    if (!controlled) setOpenState(next);
+    onOpenChange?.(next);
+  };
+  const setOpenRef = useRef(setOpen);
+  setOpenRef.current = setOpen;
 
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false });
-    const pipeline = gl ? build(gl) : null;
-    fallback.style.display = pipeline ? 'none' : 'block';
-    canvas.style.display = pipeline ? 'block' : 'none';
-
-    const view = { width: 0, height: 0 };
-    let rects = [];
-    let target = -1;
-    const pills = new Map();
-    const drops = [];
-    const hover = { x: 0, y: 0, w: 0, h: 0, alpha: 0, index: -1 };
-    const pillData = new Float32Array(MAX_PILLS * 4);
-    const dropData = new Float32Array(MAX_DROPS * 4);
-    const tailData = new Float32Array(MAX_DROPS * 2);
-    const tintData = new Float32Array(MAX_DROPS * 3);
+  useEffect(() => {
+    const panel = panelRef.current;
+    const content = contentRef.current;
+    if (!panel || !content) return undefined;
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    const state = { p: settingsRef.current.open ? 1 : 0, v: 0, height: content.offsetHeight, bar: 60 };
     let raf = 0;
     let last = 0;
-    let disposed = false;
-
-    const measure = () => {
-      const box = stage.getBoundingClientRect();
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
-      view.width = box.width;
-      view.height = box.height;
-      const outerWidth = box.width + MARGIN * 2;
-      const outerHeight = box.height + MARGIN * 2;
-      Object.assign(canvas.style, {
-        left: `${-MARGIN}px`,
-        top: `${-MARGIN}px`,
-        width: `${outerWidth}px`,
-        height: `${outerHeight}px`
-      });
-      const width = Math.max(1, Math.round(outerWidth * ratio));
-      const height = Math.max(1, Math.round(outerHeight * ratio));
-      if (canvas.width !== width || canvas.height !== height) {
-        canvas.width = width;
-        canvas.height = height;
-      }
-      rects = Array.from(list.children).map(item => {
-        const rect = item.getBoundingClientRect();
-        return { x: rect.left - box.left, y: rect.top - box.top, w: rect.width, h: rect.height };
-      });
-    };
-
-    const trace = (boxes, blobs, smooth) => {
-      const field = (x, y) => {
-        let d = 1e5;
-        const merge = value => {
-          const h = clamp01(0.5 + (0.5 * (value - d)) / smooth);
-          d = value + (d - value) * h - smooth * h * (1 - h);
-        };
-        for (const box of boxes) {
-          const r = Math.min(box.hw, box.hh);
-          const qx = Math.abs(x - box.cx) - box.hw + r;
-          const qy = Math.abs(y - box.cy) - box.hh + r;
-          merge(Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - r);
-        }
-        for (const blob of blobs) {
-          const px = x - blob.x;
-          const py = y - blob.y;
-          const bx = -blob.tx;
-          const by = -blob.ty;
-          const span = bx * bx + by * by;
-          const h = span > 0.0001 ? clamp01((px * bx + py * by) / span) : 0;
-          const value = Math.hypot(px - bx * h, py - by * h) - blob.r;
-          if (value > d + smooth) continue;
-          merge(value);
-        }
-        return d;
-      };
-      const step = 2;
-      const parts = [];
-      for (let y = 0; y < view.height; y += 1) {
-        const cy = y + 0.5;
-        let previous = field(0, cy);
-        let start = previous < 0 ? 0 : null;
-        for (let x = step; x <= view.width + step; x += step) {
-          const value = field(Math.min(x, view.width), cy);
-          if (previous < 0 !== value < 0) {
-            const cross = x - step + (step * previous) / (previous - value);
-            if (value < 0) start = cross;
-            else if (start !== null) {
-              parts.push(`M${start.toFixed(1)},${y}H${cross.toFixed(1)}V${y + 1}H${start.toFixed(1)}Z`);
-              start = null;
-            }
-          }
-          previous = value;
-        }
-        if (start !== null) parts.push(`M${start.toFixed(1)},${y}H${view.width}V${y + 1}H${start.toFixed(1)}Z`);
-      }
-      return parts.join('');
-    };
-
-    const pill = index => {
-      if (!pills.has(index)) pills.set(index, { mass: 0, scale: 0, velocity: 0, outgoing: 0 });
-      return pills.get(index);
-    };
-
-    const shape = (index, amount) => {
-      const rect = rects[index];
-      if (!rect || amount <= 0.002) return null;
-      const h = rect.h * Math.min(1.08, 0.42 + 0.58 * Math.sqrt(Math.max(0, amount)));
-      const w = Math.max(h, rect.w * Math.max(0, amount) ** 0.75);
-      return { x: rect.x + rect.w / 2 - w / 2, y: rect.y + rect.h / 2 - h / 2, w, h };
-    };
-
-    const plan = (drop, index, now, fresh) => {
-      const s = settingsRef.current;
-      const rect = rects[index];
-      if (!rect) return;
-      const reach = Math.max(0, s.spread);
-      const ex = rect.x + rect.w / 2 + (Math.random() - 0.5) * rect.w * 0.45;
-      const ey = rect.y + rect.h / 2 + (Math.random() - 0.5) * rect.h * 0.2;
-      const base = Math.max(0.15, s.animationTime / 1000);
-      const variance = (Math.random() - 0.5) * (Math.max(0, s.timeVariance) / 1000);
-      const duration = Math.max(0.15, base * (0.62 + Math.random() * 0.32) + variance * 0.6);
-      const out = Math.random() * Math.PI * 2;
-      const into = Math.random() * Math.PI * 2;
-      const burst = reach * (0.7 + Math.random() * 0.6);
-      const swing = reach * (0.55 + Math.random() * 0.55);
-      const carry = Math.min(duration / 3, 0.12);
-      drop.index = index;
-      drop.start = now;
-      drop.duration = duration;
-      drop.path = [
-        drop.x,
-        drop.y,
-        fresh ? drop.x + Math.cos(out) * burst * 1.6 : drop.x + drop.vx * carry,
-        fresh ? drop.y + Math.sin(out) * burst * 1.6 : drop.y + drop.vy * carry,
-        ex + Math.cos(into) * swing * 1.5,
-        ey + Math.sin(into) * swing * 1.5,
-        ex,
-        ey
-      ];
-    };
-
-    const emit = (from, to, now) => {
-      const s = settingsRef.current;
-      const source = pills.get(from);
-      const rect = rects[from];
-      if (!source || !rect || !rects[to]) return;
-      const available = source.mass - source.outgoing;
-      if (available <= 0.002) return;
-      const room = MAX_DROPS - drops.length;
-      const count = Math.min(room, Math.max(1, Math.round(Math.max(1, s.particleCount) * available)));
-      if (count <= 0) return;
-      const window = Math.max(0.15, s.animationTime / 1000) * 0.16;
-      for (let i = 0; i < count; i++) {
-        const mass = available / count;
-        source.outgoing += mass;
-        drops.push({
-          x: rect.x + rect.w / 2 + (Math.random() - 0.5) * rect.w * 0.6,
-          y: rect.y + rect.h / 2 + (Math.random() - 0.5) * rect.h * 0.3,
-          vx: 0,
-          vy: 0,
-          mass,
-          size: 0.8 + Math.random() * 0.4,
-          given: 0,
-          source: from,
-          index: to,
-          leave: now + Math.random() * window * 1000,
-          emerged: 0,
-          absorbed: 0,
-          state: 'waiting',
-          tint: s.tints.length ? s.tints[Math.floor(Math.random() * s.tints.length)] : null
-        });
-      }
-    };
 
     const render = () => {
       const s = settingsRef.current;
-      const height = rects[target]?.h ?? rects[0]?.h ?? 36;
-      const smooth = height * (0.18 + 0.5 * clamp01(s.gooeyness));
-      const boxes = [];
-      const blobs = [];
-      for (const [index, state] of pills) {
-        const box = shape(index, state.scale);
-        if (box) boxes.push({ cx: box.x + box.w / 2, cy: box.y + box.h / 2, hw: box.w / 2, hh: box.h / 2 });
-      }
-      for (const drop of drops) {
-        if (drop.state === 'waiting') continue;
-        const radius = 0.26 * height * drop.size * Math.min(drop.emerged, 1 - drop.absorbed);
-        if (radius <= 0.05) continue;
-        const speed = Math.hypot(drop.vx, drop.vy);
-        const length = Math.min(radius * 1.1, speed * 0.018);
-        blobs.push({
-          x: drop.x,
-          y: drop.y,
-          r: radius,
-          tx: speed > 0.01 ? (drop.vx / speed) * length : 0,
-          ty: speed > 0.01 ? (drop.vy / speed) * length : 0,
-          tint: drop.tint
-        });
-      }
-
-      const settledPill = boxes.length === 1 && !blobs.length;
-      if (settledPill) {
-        const box = boxes[0];
-        overlay.style.clipPath = `path('${pillPath(box.cx - box.hw, box.cy - box.hh, box.hw * 2, box.hh * 2)}')`;
-      } else {
-        overlay.style.clipPath = `path('${trace(boxes, blobs, smooth) || 'M0,0Z'}')`;
-      }
-      overlay.style.visibility = 'visible';
-
-      if (!pipeline || !gl) {
-        const box = shape(target, 1);
-        if (box) {
-          fallback.style.transform = `translate(${box.x.toFixed(2)}px, ${box.y.toFixed(2)}px)`;
-          fallback.style.width = `${box.w}px`;
-          fallback.style.height = `${box.h}px`;
+      state.bar = parseFloat(getComputedStyle(panel).getPropertyValue('--cn-bar')) || 60;
+      panel.style.height = `${state.bar + Math.max(0, state.p) * state.height}px`;
+      const cards = cardRefs.current.filter(Boolean);
+      const count = cards.length;
+      const lag = count > 1 ? Math.min(s.stagger, 0.7 / (count - 1)) : 0;
+      const span = 1 - lag * (count - 1);
+      cards.forEach((card, index) => {
+        const local = clamp((state.p - index * lag) / Math.max(span, 0.05), 0, 1);
+        const e = easeOut(local);
+        if (s.cardEffect === 'unfold') {
+          card.style.transform = `translateY(${(1 - e) * -10}px) rotateX(${(1 - e) * -72}deg)`;
+          card.style.opacity = `${clamp(local * 1.8, 0, 1)}`;
+          card.style.filter = '';
+        } else if (s.cardEffect === 'fade') {
+          card.style.transform = `translateY(${(1 - e) * 6}px)`;
+          card.style.opacity = `${e}`;
+          card.style.filter = e < 0.999 ? `blur(${(1 - e) * 6}px)` : '';
+        } else {
+          card.style.transform = `translateY(${(1 - e) * 26}px) scale(${0.97 + 0.03 * e})`;
+          card.style.opacity = `${e}`;
+          card.style.filter = '';
         }
-        fallback.style.opacity = box ? '1' : '0';
-        return;
-      }
-
-      let slot = 0;
-      for (const box of boxes) {
-        if (slot >= MAX_PILLS) break;
-        pillData[slot * 4] = box.cx + MARGIN;
-        pillData[slot * 4 + 1] = box.cy + MARGIN;
-        pillData[slot * 4 + 2] = box.hw;
-        pillData[slot * 4 + 3] = box.hh;
-        slot += 1;
-      }
-      pillData.fill(0, slot * 4);
-      let count = 0;
-      for (const blob of blobs) {
-        if (count >= MAX_DROPS) break;
-        dropData[count * 4] = blob.x + MARGIN;
-        dropData[count * 4 + 1] = blob.y + MARGIN;
-        dropData[count * 4 + 2] = blob.r;
-        dropData[count * 4 + 3] = 0;
-        tailData[count * 2] = blob.tx;
-        tailData[count * 2 + 1] = blob.ty;
-        const tint = blob.tint || s.pillRgb;
-        tintData[count * 3] = tint[0];
-        tintData[count * 3 + 1] = tint[1];
-        tintData[count * 3 + 2] = tint[2];
-        count += 1;
-      }
-
-      const { program, uniforms, buffer, position } = pipeline;
-      gl.viewport(0, 0, canvas.width, canvas.height);
-      gl.clearColor(0, 0, 0, 0);
-      gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.useProgram(program);
-      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-      gl.enableVertexAttribArray(position);
-      gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
-      gl.uniform2f(uniforms.uSize, view.width + MARGIN * 2, view.height + MARGIN * 2);
-      gl.uniform1f(uniforms.uRatio, canvas.width / Math.max(1, view.width + MARGIN * 2));
-      gl.uniform4fv(uniforms.uPills, pillData);
-      gl.uniform4f(uniforms.uHover, hover.x + MARGIN, hover.y + MARGIN, hover.w / 2, hover.h / 2);
-      gl.uniform4fv(uniforms.uDrops, dropData);
-      gl.uniform2fv(uniforms.uTails, tailData);
-      gl.uniform3fv(uniforms.uTints, tintData);
-      gl.uniform1i(uniforms.uCount, count);
-      gl.uniform1f(uniforms.uSmooth, smooth);
-      gl.uniform3f(uniforms.uPill, s.pillRgb[0], s.pillRgb[1], s.pillRgb[2]);
-      gl.uniform4f(uniforms.uHoverColor, s.hoverRgb[0], s.hoverRgb[1], s.hoverRgb[2], s.hoverRgb[3] * hover.alpha);
-      gl.uniform1f(uniforms.uShadow, s.shadow);
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      });
     };
 
-    const frame = now => {
+    const tick = now => {
       raf = 0;
       const s = settingsRef.current;
-      const dt = Math.min(0.05, (now - last) / 1000 || 0);
+      const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
       last = now;
-      const emergeTime = 0.09;
-      const absorbTime = 0.12;
-
-      for (let i = drops.length - 1; i >= 0; i--) {
-        const drop = drops[i];
-        if (drop.state === 'waiting') {
-          if (now < drop.leave) continue;
-          drop.state = 'flying';
-          plan(drop, drop.index, now, true);
-        }
-        if (drop.state === 'flying') {
-          drop.emerged = Math.min(1, drop.emerged + dt / emergeTime);
-          const source = pills.get(drop.source);
-          if (source && drop.given < drop.mass) {
-            const step = Math.min(drop.mass * (dt / emergeTime), drop.mass - drop.given);
-            source.mass = Math.max(0, source.mass - step);
-            source.outgoing = Math.max(0, source.outgoing - step);
-            drop.given += step;
-          }
-          const t = clamp01((now - drop.start) / 1000 / drop.duration);
-          const eased = travelEase(t);
-          const [x0, y0, x1, y1, x2, y2, x3, y3] = drop.path;
-          const x = bezier(x0, x1, x2, x3, eased);
-          const y = bezier(y0, y1, y2, y3, eased);
-          if (dt > 0) {
-            drop.vx = (x - drop.x) / dt;
-            drop.vy = (y - drop.y) / dt;
-          }
-          drop.x = x;
-          drop.y = y;
-          if (t >= 1) drop.state = 'absorbing';
-        }
-        if (drop.state === 'absorbing') {
-          const step = Math.min(1 - drop.absorbed, dt / absorbTime);
-          drop.absorbed += step;
-          drop.vx *= 0.8;
-          drop.vy *= 0.8;
-          const host = pill(drop.index);
-          host.mass = Math.min(1, host.mass + drop.mass * step);
-          if (drop.absorbed >= 1) drops.splice(i, 1);
+      const target = s.open ? 1 : 0;
+      if (reduce) {
+        state.p = target;
+        state.v = 0;
+      } else {
+        const k = 160 * s.speed * s.speed;
+        const zeta = s.open ? 1 - 0.68 * s.bounce : 1;
+        const steps = Math.ceil(dt / (1 / 240));
+        const h = dt / steps;
+        for (let i = 0; i < steps; i++) {
+          state.v += (-k * (state.p - target) - 2 * zeta * Math.sqrt(k) * state.v) * h;
+          state.p += state.v * h;
         }
       }
-
-      const zeta = reduced ? 1 : 1 - 0.72 * clamp01(s.wobble);
-      const omega = 26;
-      const steps = Math.max(1, Math.ceil(dt / (1 / 240)));
-      const h = dt / steps;
-      for (const [index, state] of pills) {
-        for (let n = 0; n < steps; n++) {
-          state.velocity += (omega * omega * (state.mass - state.scale) - 2 * zeta * omega * state.velocity) * h;
-          state.scale += state.velocity * h;
-        }
-        if (index !== target && state.mass <= 0.002 && state.outgoing <= 0.002 && Math.abs(state.scale) < 0.004) {
-          pills.delete(index);
-        }
+      const done = Math.abs(state.p - target) < 0.0005 && Math.abs(state.v) < 0.002;
+      if (done) {
+        state.p = target;
+        state.v = 0;
       }
-
-      if (hover.index >= 0 && rects[hover.index]) {
-        const rect = rects[hover.index];
-        const k = 1 - Math.exp(-dt / 0.06);
-        hover.x += (rect.x + rect.w / 2 - hover.x) * k;
-        hover.y += (rect.y + rect.h / 2 - hover.y) * k;
-        hover.w += (rect.w - hover.w) * k;
-        hover.h += (rect.h - hover.h) * k;
-      }
-      const hoverGoal = s.hoverEffect && hover.index >= 0 && hover.index !== target ? 1 : 0;
-      hover.alpha += (hoverGoal - hover.alpha) * (1 - Math.exp(-dt / 0.08));
-
       render();
-
-      const host = pills.get(target);
-      const resting =
-        drops.length === 0 &&
-        pills.size === 1 &&
-        host &&
-        Math.abs(host.mass - host.scale) < 0.0008 &&
-        Math.abs(host.velocity) < 0.004;
-      const hoverRect = rects[hover.index];
-      const hovering =
-        Math.abs(hoverGoal - hover.alpha) > 0.003 ||
-        (hoverRect && Math.abs(hoverRect.x + hoverRect.w / 2 - hover.x) + Math.abs(hoverRect.w - hover.w) > 0.1);
-      if (!resting || hovering) raf = requestAnimationFrame(frame);
-      else {
-        host.mass = 1;
-        host.scale = 1;
-        host.velocity = 0;
-        hover.alpha = hoverGoal;
-        render();
-      }
+      if (done && target === 0) setShown(false);
+      if (!done) raf = requestAnimationFrame(tick);
     };
 
     const wake = () => {
-      if (raf || disposed) return;
-      last = performance.now();
-      raf = requestAnimationFrame(frame);
-    };
-
-    const settle = index => {
-      pills.clear();
-      drops.length = 0;
-      target = index;
-      const state = pill(index);
-      state.mass = 1;
-      state.scale = 1;
-      state.velocity = 0;
-      render();
-    };
-
-    const go = (index, animate) => {
-      if (index === target) return;
-      if (!rects[index] || !animate || reduced || target < 0) {
-        settle(index);
-        return;
+      if (!raf) {
+        last = 0;
+        raf = requestAnimationFrame(tick);
       }
-      const now = performance.now();
-      target = index;
-      pill(index);
-      for (const drop of drops) {
-        drop.index = index;
-        if (drop.state === 'flying') plan(drop, index, now, false);
-        if (drop.state === 'absorbing') {
-          drop.state = 'flying';
-          drop.mass *= 1 - drop.absorbed;
-          drop.absorbed = 0;
-          plan(drop, index, now, false);
-        }
-      }
-      for (const from of [...pills.keys()]) {
-        if (from !== index) emit(from, index, now);
-      }
-      wake();
     };
-
-    const onOver = event => {
-      const item = event.target.closest('[data-gooey-index]');
-      if (!item || !list.contains(item)) return;
-      const index = Number(item.dataset.gooeyIndex);
-      const rect = rects[index];
-      if (!rect) return;
-      if (hover.alpha < 0.01) {
-        hover.x = rect.x + rect.w / 2;
-        hover.y = rect.y + rect.h / 2;
-        hover.w = rect.w;
-        hover.h = rect.h;
-      }
-      hover.index = index;
-      wake();
-    };
-
-    const onLeave = () => {
-      hover.index = -1;
-      wake();
-    };
-
-    const resizeObserver = new ResizeObserver(() => {
-      measure();
-      if (!drops.length) settle(target < 0 ? indexRef.current : target);
-      else render();
-    });
-    resizeObserver.observe(stage);
-    resizeObserver.observe(list);
-
-    list.addEventListener('pointerover', onOver);
-    list.addEventListener('pointerleave', onLeave);
-
-    measure();
-    settle(indexRef.current);
-    document.fonts?.ready.then(() => {
-      if (disposed) return;
-      measure();
-      if (!drops.length) settle(target);
-    });
 
     engineRef.current = {
-      go: index => go(index, true),
+      wake,
       refresh: () => {
+        state.height = content.offsetHeight;
         render();
-        wake();
       }
     };
+
+    render();
+    const observer = new ResizeObserver(() => {
+      state.height = content.offsetHeight;
+      render();
+    });
+    observer.observe(content);
 
     return () => {
-      disposed = true;
       cancelAnimationFrame(raf);
-      resizeObserver.disconnect();
-      list.removeEventListener('pointerover', onOver);
-      list.removeEventListener('pointerleave', onLeave);
-      if (gl && pipeline) {
-        gl.deleteBuffer(pipeline.buffer);
-        gl.deleteProgram(pipeline.program);
-      }
+      observer.disconnect();
       engineRef.current = null;
     };
-  }, [items.length]);
+  }, [items.length, hasCta, narrow]);
 
-  useEffect(() => {
-    engineRef.current?.go(current);
-  }, [current]);
+  useLayoutEffect(() => {
+    if (open) setShown(true);
+    engineRef.current?.refresh();
+    engineRef.current?.wake();
+  }, [open]);
 
   useEffect(() => {
     engineRef.current?.refresh();
-  }, [pillColor, palette, gooeyness, size, frame]);
+  });
 
-  const textColor = activeTextColor || contrastInk(pillRgb);
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    if (!root) return undefined;
+    const measure = () => setNarrow(root.offsetWidth < NARROW);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(root);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onPointerDown = event => {
+      const target = event.target;
+      if (target instanceof Node && rootRef.current?.contains(target)) return;
+      setOpenRef.current(false);
+    };
+    const onKeyDown = event => {
+      if (event.key !== 'Escape') return;
+      setOpenRef.current(false);
+      menuRef.current?.focus();
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [open]);
+
+  useEffect(() => () => window.clearTimeout(leaveRef.current), []);
+
+  useLayoutEffect(() => {
+    const panel = panelRef.current;
+    const bar = barRef.current;
+    if (!panel || !bar || !introRef.current) return;
+    introRef.current = false;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    const width = panel.offsetWidth;
+    const height = panel.offsetHeight;
+    const radius = parseFloat(getComputedStyle(panel).borderTopLeftRadius) || 18;
+    panel.animate(
+      [
+        { clipPath: `inset(0px ${Math.max(0, (width - height) / 2)}px round ${height / 2}px)`, opacity: 0 },
+        { clipPath: `inset(0px 0px round ${radius}px)`, opacity: 1 }
+      ],
+      { duration: 820, easing: EASE_OUT, fill: 'backwards' }
+    );
+    Array.from(bar.children).forEach((child, index) => {
+      child.animate(
+        [
+          { opacity: 0, transform: 'translateY(8px)' },
+          { opacity: 1, transform: 'translateY(0)' }
+        ],
+        { duration: 560, delay: 220 + index * 70, easing: EASE_OUT, fill: 'backwards' }
+      );
+    });
+  }, []);
+
+  const hover = openOn === 'hover';
+
+  const onPointerEnter = event => {
+    if (!hover || event.pointerType === 'touch') return;
+    window.clearTimeout(leaveRef.current);
+    setOpen(true);
+  };
+
+  const onPointerLeave = event => {
+    if (!hover || event.pointerType === 'touch') return;
+    window.clearTimeout(leaveRef.current);
+    leaveRef.current = window.setTimeout(() => setOpenRef.current(false), 160);
+  };
 
 
- const labels=interactive=>items.map((item,index)=>{
- const active=index===current;
- return h('li',{key:index,className:'gooey-nav__item','data-gooey-index':interactive?index:undefined,'data-active':interactive&&active?'':undefined},
- h(interactive?'a':'span',{className:'gooey-nav__link',...(interactive?{href:item.href,'aria-label':item.label,'aria-current':active?'location':undefined,onClick:()=>select(index)}:{})},
- h('svg',{width:21,height:21,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:1.8,strokeLinejoin:'round',strokeLinecap:'round','aria-hidden':true},h('path',{d:item.path})),
- h('span',{className:'gooey-nav__label'},item.label)));
- });
- return h('nav',{className:'gooey-nav gooey-nav--framed','aria-label':'Main navigation',style:{...THEMES[palette],'--gn-pill':pillColor,'--gn-active-ink':textColor,'--gn-muted':'#edece4','--gn-ink':'#fff'}},
- h('span',{className:'gooey-nav__rim'}),
- h('div',{ref:stageRef,className:'gooey-nav__stage'},
- h('canvas',{ref:canvasRef,className:'gooey-nav__canvas','aria-hidden':true}),
- h('span',{ref:fallbackRef,className:'gooey-nav__fallback','aria-hidden':true}),
- h('ul',{ref:listRef,className:'gooey-nav__list'},labels(true)),
- h('ul',{ref:overlayRef,className:'gooey-nav__list gooey-nav__list--active','aria-hidden':true},labels(false))));
+ const word=(name,text,hidden)=>h('span',{className:name,'aria-hidden':hidden},text);
+ const cards=items.map((item,i)=>h('div',{key:i,ref:el=>cardRefs.current[i]=el,className:CARD,'data-tinted':'',style:{background:item.bgColor,color:'#19372c'}},
+ h('div',{className:CARD_HEAD},h('span',{className:LABEL},item.label),h('p',{className:DESCRIPTION},item.description)),
+ h('ul',{className:LINKS},item.links.map(([title,href])=>h('li',{key:title},
+ h('a',{className:LINK,href,tabIndex:open?0:-1,onClick:()=>setOpen(false)},h('span',{'aria-hidden':true},href.startsWith('#')?'→':'↗'),title))))));
+ return h('div',{ref:rootRef,className:ROOT,'data-open':open?'':undefined,'data-shown':shown||open?'':undefined,'data-narrow':narrow?'':undefined,style:{...vars,'--cn-bar':'52px','--cn-text':'#f6f4ee'},onPointerEnter,onPointerLeave},
+ h('nav',{ref:panelRef,className:PANEL,'aria-label':'Main navigation'},
+ h('div',{ref:barRef,className:BAR},
+ h('button',{ref:menuRef,type:'button',className:MENU,'aria-expanded':open,'aria-controls':contentId,onClick:()=>setOpen(!open)},
+ h('span',{className:BURGER,'aria-hidden':true},h('span',{className:LINE_TOP}),h('span',{className:LINE_BOTTOM})),
+ h('span',{className:MENU_LABEL},word(WORD_OPEN,'Menu',open),word(WORD_CLOSE,'Close',!open)))),
+ h('div',{ref:contentRef,id:contentId,className:CONTENT,'aria-hidden':!open},h('div',{className:CARDS},cards)),h('span',{className:RIM})));
 };
-const host=document.getElementById('portfolio-nav');
-const items=Array.from(host.querySelectorAll('a'),a=>({label:a.getAttribute('aria-label'),href:a.hash,path:a.querySelector('path').getAttribute('d')}));
-const targets=items.map(item=>document.querySelector(item.href));
-const root=ReactDOM.createRoot(host);
-let previous=-1;
-function highlight(){
- let index=0;
- targets.forEach((node,i)=>{if(node.getBoundingClientRect().top<=innerHeight*.35)index=i});
- if(scrollY+innerHeight>=document.documentElement.scrollHeight-2) index=items.length-1;
- if(index===previous)return;
- previous=index;
- root.render(h(GooeyNav,{items,activeIndex:index,color:'#f7d89e',activeTextColor:'#19372c',spread:36,particleCount:15}));
-}
-addEventListener('scroll',highlight,{passive:true});
-addEventListener('resize',highlight);
-highlight();
+const items=[
+ {label:'Profile',description:'My studies at UiTM and work experience.',bgColor:'#e5efdf',links:[['Home','#top'],['About','#about'],['Experience','#experience']]},
+ {label:'Projects',description:'Explore my websites and group assignments.',bgColor:'#f7e5b7',links:[['Selected work','#work'],['GitHub','https://github.com/Qalski']]},
+ {label:'Get in touch',description:'Have an internship opportunity in mind?',bgColor:'#fbe5d8',links:[['Contact','#contact'],['Email','mailto:izhamhaiqal12@gmail.com'],['WhatsApp','https://wa.me/60102049108']]}
+];
+ReactDOM.createRoot(document.getElementById('portfolio-nav')).render(h(CardNav,{items,cardEffect:'rise',openOn:'click',intro:false}));
 }
   </script>
 </body>
